@@ -1,231 +1,161 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dhanda AI Marketing & CRM</title>
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
-    
-    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 16px; position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 1.1rem; color: var(--primary); font-weight: 700; }
-    header span { font-size: 0.75rem; background: #dbeafe; color: var(--primary-dark); padding: 3px 8px; border-radius: 12px; font-weight: 600; }
-
-    main { flex: 1; padding: 16px; max-width: 600px; margin: 0 auto; width: 100%; padding-bottom: 80px; }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h2 { font-size: 1rem; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; }
-
-    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
-    input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; margin-bottom: 12px; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    
-    button { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    button:active { background: var(--primary-dark); }
-    
-    .output-box { background: #f1f5f9; border-radius: 8px; padding: 12px; font-size: 0.85rem; line-height: 1.5; white-space: pre-wrap; margin-top: 10px; border-left: 4px solid var(--primary); display: none; }
-    
-    .lead-item { border-bottom: 1px solid var(--border); padding: 10px 0; display: flex; justify-content: space-between; align-items: center; }
-    .lead-item:last-child { border-bottom: none; }
-    .lead-name { font-weight: 600; font-size: 0.9rem; }
-    .lead-sub { font-size: 0.75rem; color: var(--text-muted); }
-    .badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; }
-
-    /* Bottom Navigation */
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0; z-index: 20; }
-    .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 0.75rem; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; width: auto; font-weight: 500; }
-    .nav-btn.active { color: var(--primary); font-weight: 700; }
-
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b73">
+<title>Siddhi BizGrow | Business Growth Manager</title>
+<style>
+:root{--primary:#1756a9;--primary2:#0f3e7c;--bg:#f3f6fb;--card:#fff;--ink:#142238;--muted:#66758b;--line:#e1e8f0;--green:#13834b;--red:#c43b43;--amber:#a86608;--shadow:0 8px 24px rgba(20,45,80,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}button,input,select,textarea{font:inherit}header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1e65bf,#0e3671);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted);font-size:11px}.header-right{font-size:12px;color:var(--green);font-weight:700;background:#eaf7ef;padding:7px 10px;border-radius:20px}
+main{max-width:1120px;margin:auto;padding:18px 16px 96px}.welcome{background:linear-gradient(120deg,#123b73,#1e65bf);color:white;padding:22px;border-radius:18px;margin-bottom:18px;box-shadow:var(--shadow)}.welcome h2{margin:0 0 6px;font-size:23px}.welcome p{margin:0;color:#e2edff;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}nav button{border:0;background:transparent;color:var(--muted);padding:8px 10px;border-radius:10px;min-width:0;flex:1;max-width:150px;font-size:11px;font-weight:700}nav button.active{background:#eaf2ff;color:var(--primary)}nav button span{display:block;font-size:18px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);min-width:0}.card h3{font-size:15px;margin:0 0 13px}.metric{padding:15px}.metric .num{font-size:25px;font-weight:800;color:var(--primary)}.metric .caption{font-size:12px;color:var(--muted)}label{display:block;font-size:12px;font-weight:700;color:#526177;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:9px;padding:11px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #1756a91a}textarea{min-height:100px;resize:vertical}.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.btn:hover{background:var(--primary2)}.btn.secondary{background:#eaf2ff;color:var(--primary)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.green{background:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.muted{color:var(--muted);font-size:12px}.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item:last-child{border-bottom:0}.item strong{font-size:13px}.item p{font-size:12px;color:var(--muted);margin:4px 0}.tag{display:inline-block;border-radius:20px;padding:4px 8px;background:#eaf2ff;color:#24558e;font-size:10px;font-weight:800}.tag.green{background:#e9f7ef;color:#137342}.tag.amber{background:#fff4df;color:#94600b}.tag.red{background:#ffeded;color:#a92d35}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.output{white-space:pre-wrap;background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:12px;font-size:13px;line-height:1.55;display:none}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{font-size:19px;margin:0}.inline{display:flex;gap:8px;align-items:center}.inline>*{flex:1}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .full{grid-column:1/-1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}.hidden{display:none!important}.note{background:#fff8e8;border:1px solid #f3dfb2;border-radius:10px;padding:10px;color:#79540d;font-size:12px;margin:10px 0}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}main{padding:13px 12px 100px}.welcome{padding:18px}.welcome h2{font-size:20px}.brand h1{font-size:16px}.header-right{font-size:10px}}
+@media(min-width:900px){nav{position:sticky;top:67px;bottom:auto;border:1px solid var(--line);border-radius:13px;max-width:1120px;margin:0 auto 18px;box-shadow:var(--shadow)}main{padding-top:18px}}
+</style>
 </head>
 <body>
+<header>
+ <div class="brand"><div class="logo">SB</div><div><h1>Siddhi BizGrow</h1><small>By Siddhi Enterprises</small></div></div>
+ <div class="header-right">BUSINESS GROWTH</div>
+</header>
+<nav aria-label="Main navigation">
+ <button class="active" data-page="dashboard"><span>▦</span>Dashboard</button>
+ <button data-page="marketing"><span>✦</span>Marketing</button>
+ <button data-page="customers"><span>♙</span>Customers</button>
+ <button data-page="catalogue"><span>▤</span>Catalogue</button>
+ <button data-page="reports"><span>▥</span>Reports</button>
+ <button data-page="settings"><span>⚙</span>Settings</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+ <div class="welcome"><h2 id="welcomeTitle">Grow your business, one customer at a time.</h2><p id="welcomeSub">Manage enquiries, follow-ups, products and promotions from one place.</p></div>
+ <div class="grid">
+  <div class="card metric"><div class="num" id="mLeads">0</div><div class="caption">Total customers</div></div>
+  <div class="card metric"><div class="num" id="mDue">0</div><div class="caption">Follow-ups due</div></div>
+  <div class="card metric"><div class="num" id="mClosed">0</div><div class="caption">Deals closed</div></div>
+  <div class="card metric"><div class="num" id="mProducts">0</div><div class="caption">Products / services</div></div>
+ </div>
+ <div class="two">
+  <div class="card"><h3>Today's follow-ups</h3><div id="dueList" class="empty">No follow-ups due today.</div><button class="btn secondary" onclick="showPage('customers')">Open customer CRM</button></div>
+  <div class="card"><h3>Quick actions</h3><div class="actions"><button class="btn" onclick="showPage('customers')">＋ Add customer</button><button class="btn secondary" onclick="showPage('catalogue')">＋ Add product</button><button class="btn secondary" onclick="showPage('marketing')">Create promotion</button></div><p class="muted" style="margin-top:12px">Your records are saved on this device. Export a backup regularly from Settings.</p></div>
+ </div>
+ <div class="card"><h3>Recent customers</h3><div id="recentList" class="empty">No customers added yet.</div></div>
+</section>
 
-  <header>
-    <h1>Dhanda AI Marketing</h1>
-    <span>100% Free CRM</span>
-  </header>
+<section id="marketing" class="page">
+ <div class="toolbar"><h2>Marketing Studio</h2><span class="tag">Ready-to-edit templates</span></div>
+ <div class="note">This version creates editable marketing drafts using your business details and inputs. It does not connect to an external AI service.</div>
+ <div class="card">
+  <h3>Create a promotion</h3>
+  <div class="form-grid">
+   <div><label>Business / product</label><input id="mkBusiness" placeholder="e.g. Siddhi Door Fittings"></div>
+   <div><label>Campaign purpose</label><select id="mkGoal"><option value="offer">Special offer</option><option value="launch">New product launch</option><option value="clearance">Stock clearance</option><option value="festival">Festival greetings + offer</option><option value="followup">Customer follow-up</option></select></div>
+   <div><label>Product / service</label><input id="mkProduct" placeholder="Product or service name"></div>
+   <div><label>Offer / price</label><input id="mkOffer" placeholder="e.g. 10% off / ₹999"></div>
+   <div class="full"><label>Extra details (optional)</label><textarea id="mkDetails" placeholder="Benefits, location, validity, contact details..."></textarea></div>
+  </div>
+  <button class="btn" onclick="makeCampaign()">Create marketing draft</button><div id="mkOutput" class="output"></div>
+  <div id="mkActions" class="actions hidden"><button class="btn secondary" onclick="copyText('mkOutput')">Copy text</button><button class="btn green" onclick="shareWhatsApp('mkOutput')">Share on WhatsApp</button></div>
+ </div>
+ <div class="card">
+  <h3>Customer review reply</h3>
+  <label>Review type</label><select id="reviewType"><option value="positive">Positive review</option><option value="negative">Negative review</option></select>
+  <label>Customer's review (optional)</label><textarea id="reviewText" placeholder="Paste the review here..."></textarea>
+  <button class="btn" onclick="makeReview()">Prepare reply</button><div id="reviewOutput" class="output"></div>
+  <div id="reviewActions" class="actions hidden"><button class="btn secondary" onclick="copyText('reviewOutput')">Copy reply</button></div>
+ </div>
+</section>
 
-  <main>
-    <!-- TAB 1: AI Content Generator -->
-    <section id="tab-ai" class="tab-content active">
-      <div class="card">
-        <h2>✨ AI Marketing Content Generator</h2>
-        <label>Aapka Business Type</label>
-        <input type="text" id="bizType" placeholder="e.g. Cloth Store, Salon, Hardware, Cafe">
+<section id="customers" class="page">
+ <div class="toolbar"><h2>Customer CRM</h2><span class="tag" id="customerCount">0 customers</span></div>
+ <div class="card">
+  <h3 id="leadFormTitle">Add customer / enquiry</h3>
+  <input type="hidden" id="editLeadId">
+  <div class="form-grid">
+   <div><label>Customer name *</label><input id="leadName" maxlength="80" placeholder="Customer name"></div>
+   <div><label>Mobile / WhatsApp number *</label><input id="leadPhone" inputmode="tel" maxlength="20" placeholder="10-digit mobile number"></div>
+   <div><label>Interested in</label><input id="leadInterest" maxlength="100" placeholder="Product or service"></div>
+   <div><label>Status</label><select id="leadStatus"><option>Interested</option><option>Follow-up Needed</option><option>Deal Closed</option><option>Not Interested</option></select></div>
+   <div><label>Follow-up date</label><input type="date" id="leadDate"></div>
+   <div><label>Expected / sale amount (₹)</label><input type="number" min="0" step="0.01" id="leadAmount" placeholder="0"></div>
+   <div class="full"><label>Notes</label><textarea id="leadNotes" placeholder="Customer requirement or next step"></textarea></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="saveLead()">Save customer</button><button class="btn secondary hidden" id="cancelEdit" onclick="resetLeadForm()">Cancel edit</button></div>
+ </div>
+ <div class="card"><div class="toolbar"><h3 style="margin:0">Customers and enquiries</h3><select id="leadFilter" style="max-width:190px;margin:0" onchange="renderLeads()"><option value="all">All statuses</option><option>Interested</option><option>Follow-up Needed</option><option>Deal Closed</option><option>Not Interested</option></select></div><div id="leadList" class="empty">No customers saved yet.</div></div>
+</section>
 
-        <label>Campaign Goal</label>
-        <select id="campGoal">
-          <option value="festival">Festival Discount Offer</option>
-          <option value="new_launch">New Product Launch</option>
-          <option value="clearance">Clearance Stock Sale</option>
-          <option value="lead_followup">Customer Re-engagement</option>
-        </select>
+<section id="catalogue" class="page">
+ <div class="toolbar"><h2>Products & Services</h2><span class="tag" id="productCount">0 items</span></div>
+ <div class="card"><h3 id="productFormTitle">Add product or service</h3><input type="hidden" id="editProductId">
+  <label>Product / service name *</label><input id="productName" maxlength="100" placeholder="e.g. Door handle set">
+  <div class="form-grid"><div><label>Price (₹)</label><input type="number" id="productPrice" min="0" step="0.01" placeholder="0"></div><div><label>Category</label><input id="productCategory" maxlength="60" placeholder="e.g. Hardware"></div></div>
+  <label>Description</label><textarea id="productDesc" placeholder="Features, sizes, benefits..."></textarea>
+  <div class="actions"><button class="btn" onclick="saveProduct()">Save item</button><button class="btn secondary hidden" id="cancelProductEdit" onclick="resetProductForm()">Cancel edit</button></div>
+ </div>
+ <div class="card"><h3>Your catalogue</h3><div id="productList" class="empty">No products or services added yet.</div></div>
+</section>
 
-        <label>Discount / Special Offer Detail</label>
-        <input type="text" id="offerDetail" placeholder="e.g. Flat 20% OFF or Buy 1 Get 1">
+<section id="reports" class="page">
+ <div class="toolbar"><h2>Business Reports</h2><span class="tag">From saved records</span></div>
+ <div class="grid">
+  <div class="card metric"><div class="num" id="rInterested">0</div><div class="caption">Interested</div></div>
+  <div class="card metric"><div class="num" id="rFollow">0</div><div class="caption">Follow-up needed</div></div>
+  <div class="card metric"><div class="num" id="rClosed">0</div><div class="caption">Deals closed</div></div>
+  <div class="card metric"><div class="num" id="rValue">₹0</div><div class="caption">Recorded closed value</div></div>
+ </div>
+ <div class="card"><h3>How to use this report</h3><p class="muted">Update a customer's status to Deal Closed and enter the sale amount to include it in recorded closed value. This is based only on amounts you enter; it is not connected to your bank or accounting records.</p></div>
+</section>
 
-        <button onclick="generateAIContent()">Generate Marketing Copy</button>
-
-        <div id="aiOutput" class="output-box"></div>
-      </div>
-
-      <div class="card">
-        <h2>💬 Smart Review Reply</h2>
-        <label>Customer Review Type</label>
-        <select id="reviewRating">
-          <option value="5">5 Star - Happy Customer</option>
-          <option value="1">1-2 Star - Upset Customer</option>
-        </select>
-        <button onclick="generateReviewReply()">Get Instant Professional Reply</button>
-        <div id="reviewOutput" class="output-box"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: Lead CRM -->
-    <section id="tab-crm" class="tab-content">
-      <div class="card">
-        <h2>👤 New Customer Lead</h2>
-        <input type="text" id="leadName" placeholder="Customer Name">
-        <input type="tel" id="leadPhone" placeholder="Mobile Number">
-        <select id="leadStatus">
-          <option value="Interested">Interested</option>
-          <option value="Follow-up Needed">Follow-up Needed</option>
-          <option value="Closed Deal">Deal Closed</option>
-        </select>
-        <button onclick="saveLead()">Add to CRM</button>
-      </div>
-
-      <div class="card">
-        <h2>📋 Saved Leads (<span id="leadCount">0</span>)</h2>
-        <div id="leadsList">No leads added yet.</div>
-      </div>
-    </section>
-
-    <!-- TAB 3: Business Profile -->
-    <section id="tab-profile" class="tab-content">
-      <div class="card">
-        <h2>🏢 Business Settings</h2>
-        <label>Business Name</label>
-        <input type="text" id="myBizName" placeholder="Apni Dukaan / Business ka naam">
-        <label>City / Area</label>
-        <input type="text" id="myBizCity" placeholder="e.g. Aligarh, UP">
-        <button onclick="saveProfile()">Save Details</button>
-      </div>
-    </section>
-  </main>
-
-  <nav>
-    <button class="nav-btn active" onclick="switchTab('tab-ai', this)">⚡ AI Engine</button>
-    <button class="nav-btn" onclick="switchTab('tab-crm', this)">👥 Leads CRM</button>
-    <button class="nav-btn" onclick="switchTab('tab-profile', this)">⚙️ Profile</button>
-  </nav>
-
-  <script>
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    function generateAIContent() {
-      const biz = document.getElementById('bizType').value.trim() || 'Hamaari Dukaan';
-      const goal = document.getElementById('campGoal').value;
-      const offer = document.getElementById('offerDetail').value.trim() || 'Bumper Chhoot';
-      const output = document.getElementById('aiOutput');
-
-      let copy = "";
-      if (goal === "festival") {
-        copy = `🎉 *Special Dhamaka Offer at ${biz}!* 🎉\n\nIs festival season paayein sabse behtareen deals! Hum laaye hain aapke liye:\n👉 *${offer}*\n\n✅ Best Quality & Trusted Service\n📍 Visit Karein Aaj Hi Ya WhatsApp Par Order Karein!\n📞 Abhi Message Karein aur Offer Claim Karein.`;
-      } else if (goal === "new_launch") {
-        copy = `🔥 *Naya Stock Aa Gaya Hai - ${biz}* 🔥\n\nAapke pasandida products ka fresh collection ab available hai!\nSpecial introductory benefit: *${offer}*\n\nJaldi karein, stock limited hai!`;
-      } else if (goal === "clearance") {
-        copy = `⚡ *STOCK CLEARANCE SALE - ${biz}* ⚡\n\nSabse sasti keemat me le jayein premium products!\n💥 Offer: *${offer}*\nSirf agle 3 din ke liye valid!`;
-      } else {
-        copy = `Namaste! Ji ${biz} se connect karne ke liye shukriya. Aapke liye ek special deal ready hai: *${offer}*. Kya hum aapki query solve kar sakte hain?`;
-      }
-
-      output.style.display = 'block';
-      output.innerText = copy;
-    }
-
-    function generateReviewReply() {
-      const rating = document.getElementById('reviewRating').value;
-      const output = document.getElementById('reviewOutput');
-      let text = "";
-
-      if (rating === "5") {
-        text = `Thank you so much for your wonderful feedback! Hamare liye aapka satisfaction sabse important hai. Umeed hai aap jald hi dubara visit karenge! 😊`;
-      } else {
-        text = `Hamein behad khed hai ki aapka experience achha nahi raha. Kripya apna contact number share karein ya humse direct connect karein taaki hum is kami ko turant theek kar sakein. Aapka feedback hamare liye zaroori hai.`;
-      }
-
-      output.style.display = 'block';
-      output.innerText = text;
-    }
-
-    function saveLead() {
-      const name = document.getElementById('leadName').value.trim();
-      const phone = document.getElementById('leadPhone').value.trim();
-      const status = document.getElementById('leadStatus').value;
-      if (!name || !phone) { alert('Naam aur Phone number bharein'); return; }
-
-      const leads = JSON.parse(localStorage.getItem('dhanda_leads') || '[]');
-      leads.unshift({ name, phone, status, date: new Date().toLocaleDateString() });
-      localStorage.setItem('dhanda_leads', JSON.stringify(leads));
-
-      document.getElementById('leadName').value = '';
-      document.getElementById('leadPhone').value = '';
-      loadLeads();
-    }
-
-    function loadLeads() {
-      const leads = JSON.parse(localStorage.getItem('dhanda_leads') || '[]');
-      const container = document.getElementById('leadsList');
-      document.getElementById('leadCount').innerText = leads.length;
-
-      if (leads.length === 0) {
-        container.innerHTML = `<p style="font-size: 0.85rem; color: #94a3b8;">No leads saved.</p>`;
-        return;
-      }
-
-      container.innerHTML = leads.map(l => `
-        <div class="lead-item">
-          <div>
-            <div class="lead-name">${l.name}</div>
-            <div class="lead-sub">${l.phone} • ${l.date}</div>
-          </div>
-          <span class="badge">${l.status}</span>
-        </div>
-      `).join('');
-    }
-
-    function saveProfile() {
-      const bizName = document.getElementById('myBizName').value;
-      const city = document.getElementById('myBizCity').value;
-      localStorage.setItem('dhanda_profile', JSON.stringify({ bizName, city }));
-      alert('Profile details saved!');
-    }
-
-    window.onload = function() {
-      loadLeads();
-      const prof = JSON.parse(localStorage.getItem('dhanda_profile') || '{}');
-      if (prof.bizName) document.getElementById('myBizName').value = prof.bizName;
-      if (prof.city) document.getElementById('myBizCity').value = prof.city;
-    };
-  </script>
+<section id="settings" class="page">
+ <div class="toolbar"><h2>Business Settings & Backup</h2></div>
+ <div class="card"><h3>Business profile</h3><label>Business name</label><input id="profileName" maxlength="100" placeholder="Your business name"><label>City / area</label><input id="profileCity" maxlength="100" placeholder="City or area"><label>Business contact number</label><input id="profilePhone" maxlength="20" placeholder="Phone number"><button class="btn" onclick="saveProfile()">Save business profile</button></div>
+ <div class="card"><h3>Backup and restore</h3><p class="muted">Your records are stored locally in this browser/app on this device. Export a backup before changing phones or clearing app data.</p><div class="actions"><button class="btn" onclick="exportBackup()">Export backup</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" class="hidden" type="file" accept="application/json" onchange="restoreBackup(event)"></div><p class="muted" style="margin-top:12px">Restoring a backup replaces the records currently saved in this app.</p></div>
+ <div class="card"><h3>About</h3><p><strong>Siddhi BizGrow</strong></p><p class="muted">Business management tools by Siddhi Enterprises.</p><p class="muted">Marketing drafts are templates and should be reviewed before sharing. WhatsApp opens only when you choose to share a message.</p></div>
+</section>
+</main>
+<script>
+'use strict';
+const STORE='siddhi_bizgrow_v1';
+const blank={leads:[],products:[],profile:{name:'',city:'',phone:''}};
+let data=loadData();
+function loadData(){try{const x=JSON.parse(localStorage.getItem(STORE)||'null');return x&&typeof x==='object'?{...blank,...x,profile:{...blank.profile,...(x.profile||{})},leads:Array.isArray(x.leads)?x.leads:[],products:Array.isArray(x.products)?x.products:[]}:structuredClone(blank)}catch(e){return structuredClone(blank)}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch(e){alert('Could not save data. Please export a backup or free device storage.');return false}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function el(id){return document.getElementById(id)}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(v){return '₹'+(Number(v)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});refresh()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function refresh(){renderDashboard();renderLeads();renderProducts();renderReports()}
+function dueLeads(){const today=new Date().toISOString().slice(0,10);return data.leads.filter(l=>l.followDate&&l.followDate<=today&&l.status!=='Deal Closed'&&l.status!=='Not Interested')}
+function renderDashboard(){const closed=data.leads.filter(l=>l.status==='Deal Closed');el('mLeads').textContent=data.leads.length;el('mDue').textContent=dueLeads().length;el('mClosed').textContent=closed.length;el('mProducts').textContent=data.products.length;el('welcomeTitle').textContent=data.profile.name?`Welcome to ${data.profile.name}`:'Grow your business, one customer at a time.';el('welcomeSub').textContent=data.profile.city?`Business workspace • ${data.profile.city}`:'Manage enquiries, follow-ups, products and promotions from one place.';const due=dueLeads();el('dueList').innerHTML=due.length?due.slice(0,5).map(l=>`<div class="item"><div><strong>${safe(l.name)}</strong><p>${safe(l.phone)} · ${safe(l.interest||'No product specified')}</p></div><span class="tag ${l.followDate<new Date().toISOString().slice(0,10)?'red':'amber'}">${l.followDate<new Date().toISOString().slice(0,10)?'Overdue':'Today'}</span></div>`).join(''):'<div class="empty">No follow-ups due today.</div>';const recent=data.leads.slice(0,5);el('recentList').innerHTML=recent.length?recent.map(l=>`<div class="item"><div><strong>${safe(l.name)}</strong><p>${safe(l.phone)} · ${safe(l.interest||'')}</p></div><span class="tag">${safe(l.status)}</span></div>`).join(''):'<div class="empty">No customers added yet.</div>'}
+function statusTag(s){return s==='Deal Closed'?'green':s==='Follow-up Needed'?'amber':s==='Not Interested'?'red':''}
+function renderLeads(){const filter=el('leadFilter').value;const rows=data.leads.filter(l=>filter==='all'||l.status===filter);el('customerCount').textContent=data.leads.length+' customers';el('leadList').innerHTML=rows.length?rows.map(l=>`<div class="item"><div style="min-width:0;flex:1"><strong>${safe(l.name)}</strong> <span class="tag ${statusTag(l.status)}">${safe(l.status)}</span><p>${safe(l.phone)} · ${safe(l.interest||'No interest specified')}</p><p>${l.followDate?'Follow-up: '+safe(l.followDate)+' · ':''}${l.amount? 'Amount: '+money(l.amount):''}</p>${l.notes?`<p>${safe(l.notes)}</p>`:''}<div class="actions"><button class="btn small secondary" onclick="editLead('${l.id}')">Edit</button><button class="btn small green" onclick="shareLead('${l.id}')">WhatsApp</button><button class="btn small danger" onclick="deleteLead('${l.id}')">Delete</button></div></div></div>`).join(''):'<div class="empty">No matching customers.</div>'}
+function saveLead(){const name=el('leadName').value.trim(),phone=el('leadPhone').value.trim(),phoneDigits=phone.replace(/\D/g,'');if(!name||!phone){alert('Please enter customer name and mobile number.');return}if(phoneDigits.length<7||phoneDigits.length>15){alert('Please check the mobile number.');return}const edit=el('editLeadId').value;const old=data.leads.find(x=>x.id===edit);const obj={id:edit||id(),name,phone,interest:el('leadInterest').value.trim(),status:el('leadStatus').value,followDate:el('leadDate').value,amount:Math.max(0,Number(el('leadAmount').value)||0),notes:el('leadNotes').value.trim(),created:old?.created||new Date().toISOString()};if(edit)data.leads=data.leads.map(x=>x.id===edit?obj:x);else data.leads.unshift(obj);if(persist()){resetLeadForm();refresh()}}
+function editLead(key){const l=data.leads.find(x=>x.id===key);if(!l)return;el('editLeadId').value=l.id;el('leadName').value=l.name;el('leadPhone').value=l.phone;el('leadInterest').value=l.interest||'';el('leadStatus').value=l.status;el('leadDate').value=l.followDate||'';el('leadAmount').value=l.amount||'';el('leadNotes').value=l.notes||'';el('leadFormTitle').textContent='Edit customer';el('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function resetLeadForm(){['editLeadId','leadName','leadPhone','leadInterest','leadDate','leadAmount','leadNotes'].forEach(k=>el(k).value='');el('leadStatus').value='Interested';el('leadFormTitle').textContent='Add customer / enquiry';el('cancelEdit').classList.add('hidden')}
+function deleteLead(key){if(!confirm('Delete this customer record?'))return;data.leads=data.leads.filter(x=>x.id!==key);persist();refresh()}
+function shareLead(key){const l=data.leads.find(x=>x.id===key);if(!l)return;const msg=`Namaste ${l.name}, regarding your enquiry for ${l.interest||'our products/services'}. Please let us know if we can help. - ${data.profile.name||'Our Business'}`;openWhatsApp(l.phone,msg)}
+function renderProducts(){el('productCount').textContent=data.products.length+' items';el('productList').innerHTML=data.products.length?data.products.map(p=>`<div class="item"><div style="flex:1"><strong>${safe(p.name)}</strong> <span class="tag">${safe(p.category||'General')}</span><p>${safe(p.description||'')}</p><p><strong>${money(p.price)}</strong></p><div class="actions"><button class="btn small secondary" onclick="editProduct('${p.id}')">Edit</button><button class="btn small danger" onclick="deleteProduct('${p.id}')">Delete</button></div></div></div>`).join(''):'<div class="empty">No products or services added yet.</div>'}
+function saveProduct(){const name=el('productName').value.trim();if(!name){alert('Please enter a product or service name.');return}const key=el('editProductId').value,old=data.products.find(x=>x.id===key),obj={id:key||id(),name,price:Math.max(0,Number(el('productPrice').value)||0),category:el('productCategory').value.trim(),description:el('productDesc').value.trim()};if(key)data.products=data.products.map(x=>x.id===key?obj:x);else data.products.unshift(obj);if(persist()){resetProductForm();refresh()}}
+function editProduct(key){const p=data.products.find(x=>x.id===key);if(!p)return;el('editProductId').value=p.id;el('productName').value=p.name;el('productPrice').value=p.price||'';el('productCategory').value=p.category||'';el('productDesc').value=p.description||'';el('productFormTitle').textContent='Edit product / service';el('cancelProductEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function resetProductForm(){['editProductId','productName','productPrice','productCategory','productDesc'].forEach(k=>el(k).value='');el('productFormTitle').textContent='Add product or service';el('cancelProductEdit').classList.add('hidden')}
+function deleteProduct(key){if(!confirm('Delete this catalogue item?'))return;data.products=data.products.filter(x=>x.id!==key);persist();refresh()}
+function makeCampaign(){const biz=el('mkBusiness').value.trim()||data.profile.name||'Our Business',product=el('mkProduct').value.trim()||'our products and services',offer=el('mkOffer').value.trim(),details=el('mkDetails').value.trim(),goal=el('mkGoal').value;let heading,body;if(goal==='launch'){heading=`NEW ARRIVAL at ${biz}!`;body=`Discover ${product}. Be among the first to explore our latest addition.`}else if(goal==='clearance'){heading=`STOCK CLEARANCE at ${biz}!`;body=`Selected ${product} are available at special prices. Contact us to check availability.`}else if(goal==='festival'){heading=`Festival wishes from ${biz}!`;body=`Celebrate with us and explore our special offer on ${product}.`}else if(goal==='followup'){heading=`A quick follow-up from ${biz}`;body=`Thank you for your interest in ${product}. We would be happy to answer your questions.`}else{heading=`A special offer from ${biz}!`;body=`Explore ${product} and make the most of this limited-time offer.`}const text=`${heading}\n\n${body}${offer?'\n\nOffer: '+offer:''}${details?'\n\n'+details:''}\n\nMessage us to know more.\n${data.profile.phone?'Contact: '+data.profile.phone:''}${data.profile.city?'\nLocation: '+data.profile.city:''}\n\n${biz}`;el('mkOutput').textContent=text;el('mkOutput').style.display='block';el('mkActions').classList.remove('hidden')}
+function makeReview(){const positive=el('reviewType').value==='positive',review=el('reviewText').value.trim();const text=positive?`Thank you for taking the time to share your feedback! We are glad you had a good experience. Your support means a lot to us, and we look forward to serving you again.${review?'\n\nRegarding your comment: '+review:''}`:`We are sorry to hear that your experience did not meet expectations. Thank you for bringing this to our attention. Please contact us directly so we can understand what happened and work towards a resolution.${review?'\n\nRegarding your comment: '+review:''}`;el('reviewOutput').textContent=text;el('reviewOutput').style.display='block';el('reviewActions').classList.remove('hidden')}
+function copyText(key){const t=el(key).textContent;navigator.clipboard?.writeText(t).then(()=>alert('Copied.')).catch(()=>fallbackCopy(t))}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert('Copied.')}catch(e){alert('Please select and copy the text manually.')}a.remove()}
+function openWhatsApp(phone,message){const digits=(phone||'').replace(/\D/g,'');const url='https://wa.me/'+digits+'?text='+encodeURIComponent(message);window.open(url,'_blank','noopener,noreferrer')}
+function shareWhatsApp(key){openWhatsApp(data.profile.phone,el(key).textContent)}
+function saveProfile(){data.profile={name:el('profileName').value.trim(),city:el('profileCity').value.trim(),phone:el('profilePhone').value.trim()};if(persist()){refresh();alert('Business profile saved.')}}
+function renderReports(){const count=s=>data.leads.filter(l=>l.status===s).length;el('rInterested').textContent=count('Interested');el('rFollow').textContent=count('Follow-up Needed');el('rClosed').textContent=count('Deal Closed');el('rValue').textContent=money(data.leads.filter(l=>l.status==='Deal Closed').reduce((a,l)=>a+(Number(l.amount)||0),0))}
+function exportBackup(){const blob=new Blob([JSON.stringify({format:'SiddhiBizGrowBackup',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Siddhi-BizGrow-Backup.json';a.click();URL.revokeObjectURL(url)}
+function restoreBackup(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const d=parsed.data;if(!d||!Array.isArray(d.leads)||!Array.isArray(d.products)||typeof d.profile!=='object')throw new Error('Invalid backup');if(!confirm('Restore this backup? Current saved records will be replaced.'))return;data={...blank,...d,profile:{...blank.profile,...d.profile}};if(persist()){refresh();alert('Backup restored.')}}catch(e){alert('This backup file is not valid for Siddhi BizGrow.')}};reader.readAsText(file);event.target.value=''}
+function init(){el('profileName').value=data.profile.name;el('profileCity').value=data.profile.city;el('profilePhone').value=data.profile.phone;refresh()}
+init();
+</script>
 </body>
 </html>
