@@ -2,305 +2,135 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b73">
-<meta name="description" content="Siddhi BizGrow business manager for customer enquiries, follow-ups, products, promotions and reports.">
+<meta name="description" content="Siddhi BizGrow business manager for customers, follow-ups, catalogue, campaigns and reports.">
 <title>Siddhi BizGrow | Business Growth Manager</title>
 <style>
-:root{--primary:#1756a9;--primary2:#0f3e7c;--bg:#f3f6fb;--card:#fff;--ink:#142238;--muted:#66758b;--line:#e1e8f0;--green:#13834b;--red:#c43b43;--amber:#a86608;--shadow:0 8px 24px rgba(20,45,80,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}button,input,select,textarea{font:inherit}button{touch-action:manipulation}
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1e65bf,#0e3671);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted);font-size:11px}.header-right{font-size:12px;color:var(--green);font-weight:700;background:#eaf7ef;padding:7px 10px;border-radius:20px}
-main{max-width:1120px;margin:auto;padding:18px 16px 100px}.welcome{background:linear-gradient(120deg,#123b73,#1e65bf);color:white;padding:22px;border-radius:18px;margin-bottom:18px;box-shadow:var(--shadow)}.welcome h2{margin:0 0 6px;font-size:23px}.welcome p{margin:0;color:#e2edff;font-size:13px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}nav button{border:0;background:transparent;color:var(--muted);padding:8px 5px;border-radius:10px;min-width:0;flex:1;max-width:150px;font-size:10px;font-weight:700}nav button.active{background:#eaf2ff;color:var(--primary)}nav button span{display:block;font-size:18px;margin-bottom:2px}
-.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);min-width:0}.card h3{font-size:15px;margin:0 0 13px}.metric{padding:15px}.metric .num{font-size:25px;font-weight:800;color:var(--primary);overflow-wrap:anywhere}.metric .caption{font-size:12px;color:var(--muted)}
-label{display:block;font-size:12px;font-weight:700;color:#526177;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:9px;padding:11px;background:#fff;color:var(--ink);outline:none;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #1756a91a}textarea{min-height:90px;resize:vertical}
-.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--primary);color:#fff;font-weight:750;cursor:pointer}.btn:hover{background:var(--primary2)}.btn.secondary{background:#eaf2ff;color:var(--primary)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.green{background:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.muted{color:var(--muted);font-size:12px}.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item:last-child{border-bottom:0}.item strong{font-size:13px}.item p{font-size:12px;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:20px;padding:4px 8px;background:#eaf2ff;color:#24558e;font-size:10px;font-weight:800}.tag.green{background:#e9f7ef;color:#137342}.tag.amber{background:#fff4df;color:#94600b}.tag.red{background:#ffeded;color:#a92d35}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:12px;font-size:13px;line-height:1.55;display:none}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{font-size:19px;margin:0}.inline{display:flex;gap:8px;align-items:center}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .full{grid-column:1/-1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted)}.hidden{display:none!important}.note{background:#fff8e8;border:1px solid #f3dfb2;border-radius:10px;padding:10px;color:#79540d;font-size:12px;margin:10px 0}.success-note{background:#eaf7ef;border:1px solid #ccebd8;border-radius:10px;padding:10px;color:#17663b;font-size:12px;margin:10px 0}.search-row{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px;margin:10px 0}.status-line{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.small-muted{font-size:11px;color:var(--muted)}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}main{padding:13px 12px 100px}.welcome{padding:18px}.welcome h2{font-size:20px}.brand h1{font-size:16px}.header-right{font-size:10px}.search-row{grid-template-columns:1fr}.card{padding:14px}}
-@media(min-width:900px){nav{position:sticky;top:67px;bottom:auto;border:1px solid var(--line);border-radius:13px;max-width:1120px;margin:0 auto 18px;box-shadow:var(--shadow)}main{padding-top:18px}}
+:root{--p:#1756a9;--p2:#0f3e7c;--bg:#f3f6fb;--card:#fff;--ink:#142238;--muted:#66758b;--line:#e1e8f0;--green:#13834b;--red:#c43b43;--amber:#a86608;--shadow:0 8px 24px rgba(20,45,80,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{touch-action:manipulation;cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1e65bf,#0e3671);color:#fff;display:grid;place-items:center;font-weight:900}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted);font-size:11px}.pill{font-size:11px;color:var(--green);font-weight:800;background:#eaf7ef;padding:7px 10px;border-radius:20px}
+main{max-width:1160px;margin:auto;padding:18px 16px 100px}.welcome{background:linear-gradient(120deg,#123b73,#1e65bf);color:white;padding:22px;border-radius:18px;margin-bottom:18px;box-shadow:var(--shadow)}.welcome h2{margin:0 0 6px;font-size:23px}.welcome p{margin:0;color:#e2edff;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:3px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));overflow-x:auto}nav button{border:0;background:transparent;color:var(--muted);padding:8px 5px;border-radius:10px;min-width:62px;flex:1;max-width:145px;font-size:10px;font-weight:750}nav button.active{background:#eaf2ff;color:var(--p)}nav button span{display:block;font-size:17px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);min-width:0}.card h3{font-size:15px;margin:0 0 13px}.metric{padding:15px}.num{font-size:25px;font-weight:850;color:var(--p);overflow-wrap:anywhere}.caption,.muted{font-size:12px;color:var(--muted)}
+label{display:block;font-size:12px;font-weight:750;color:#526177;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:9px;padding:11px;background:#fff;color:var(--ink);outline:none;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px #1756a91a}textarea{min-height:85px;resize:vertical}
+.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--p);color:#fff;font-weight:750}.btn:hover{background:var(--p2)}.btn.secondary{background:#eaf2ff;color:var(--p)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.green{background:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item:last-child{border-bottom:0}.item strong{font-size:13px}.item p{font-size:12px;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:20px;padding:4px 8px;background:#eaf2ff;color:#24558e;font-size:10px;font-weight:800}.tag.green{background:#e9f7ef;color:#137342}.tag.amber{background:#fff4df;color:#94600b}.tag.red{background:#ffeded;color:#a92d35}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:12px;font-size:13px;line-height:1.55;display:none}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{font-size:19px;margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.hidden{display:none!important}.note{background:#fff8e8;border:1px solid #f3dfb2;border-radius:10px;padding:10px;color:#79540d;font-size:12px;margin:10px 0}.ok{background:#eaf7ef;border:1px solid #ccebd8;border-radius:10px;padding:10px;color:#17663b;font-size:12px;margin:10px 0}.search-row{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:8px;margin:10px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}.small-muted{font-size:11px;color:var(--muted)}.checkline{display:flex;gap:8px;align-items:center;font-size:12px;margin:10px 0}.checkline input{width:auto}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}main{padding:13px 12px 100px}.welcome{padding:18px}.welcome h2{font-size:20px}.brand h1{font-size:16px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.search-row{grid-template-columns:1fr}.card{padding:14px}nav button{min-width:57px;font-size:9px}}
+@media(min-width:900px){nav{position:sticky;top:67px;bottom:auto;border:1px solid var(--line);border-radius:13px;max-width:1160px;margin:0 auto 18px;box-shadow:var(--shadow)}main{padding-top:18px}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="logo">SB</div><div><h1>Siddhi BizGrow</h1><small>By Siddhi Enterprises</small></div></div>
- <div class="header-right">BUSINESS GROWTH</div>
-</header>
+<header><div class="brand"><div class="logo">SB</div><div><h1>Siddhi BizGrow</h1><small>By Siddhi Enterprises</small></div></div><div class="pill">BUSINESS GROWTH</div></header>
 <nav aria-label="Main navigation">
- <button class="active" data-page="dashboard"><span>▦</span>Dashboard</button>
- <button data-page="marketing"><span>✦</span>Marketing</button>
- <button data-page="customers"><span>♙</span>Customers</button>
- <button data-page="catalogue"><span>▤</span>Catalogue</button>
- <button data-page="reports"><span>▥</span>Reports</button>
- <button data-page="settings"><span>⚙</span>Settings</button>
+<button class="active" data-page="dashboard"><span>▦</span>Dashboard</button><button data-page="marketing"><span>✦</span>Marketing</button><button data-page="customers"><span>♙</span>Customers</button><button data-page="catalogue"><span>▤</span>Catalogue</button><button data-page="automation"><span>◷</span>Automation</button><button data-page="reports"><span>▥</span>Reports</button><button data-page="settings"><span>⚙</span>Settings</button>
 </nav>
 <main>
 <section id="dashboard" class="page active">
- <div class="welcome"><h2 id="welcomeTitle">Grow your business, one customer at a time.</h2><p id="welcomeSub">Manage enquiries, follow-ups, products and promotions from one place.</p></div>
- <div class="grid">
-  <div class="card metric"><div class="num" id="mLeads">0</div><div class="caption">Total customers</div></div>
-  <div class="card metric"><div class="num" id="mDue">0</div><div class="caption">Follow-ups due</div></div>
-  <div class="card metric"><div class="num" id="mClosed">0</div><div class="caption">Deals closed</div></div>
-  <div class="card metric"><div class="num" id="mProducts">0</div><div class="caption">Products / services</div></div>
- </div>
- <div class="two">
-  <div class="card"><h3>Follow-ups due</h3><div id="dueList" class="empty">No follow-ups due.</div><button class="btn secondary" onclick="showPage('customers')">Open customer CRM</button></div>
-  <div class="card"><h3>Quick actions</h3><div class="actions"><button class="btn" onclick="showPage('customers')">＋ Add customer</button><button class="btn secondary" onclick="showPage('catalogue')">＋ Add product</button><button class="btn secondary" onclick="showPage('marketing')">Create promotion</button></div><p class="muted" style="margin-top:12px">Records are saved on this device. Export a backup regularly from Settings.</p></div>
- </div>
- <div class="card"><h3>Recent customers</h3><div id="recentList" class="empty">No customers added yet.</div></div>
+<div class="welcome"><h2 id="welcomeTitle">Grow your business, one customer at a time.</h2><p id="welcomeSub">Manage enquiries, follow-ups, products and promotions from one place.</p></div>
+<div class="grid">
+<div class="card metric"><div class="num" id="mLeads">0</div><div class="caption">Total customers</div></div><div class="card metric"><div class="num" id="mDue">0</div><div class="caption">Follow-ups due</div></div><div class="card metric"><div class="num" id="mClosed">0</div><div class="caption">Deals closed</div></div><div class="card metric"><div class="num" id="mProducts">0</div><div class="caption">Products / services</div></div>
+</div>
+<div class="two"><div class="card"><h3>Follow-ups due</h3><div id="dueList" class="empty">No follow-ups due.</div><button class="btn secondary" onclick="showPage('customers')">Open customer CRM</button></div><div class="card"><h3>Quick actions</h3><div class="actions"><button class="btn" onclick="showPage('customers')">＋ Add customer</button><button class="btn secondary" onclick="showPage('catalogue')">＋ Add product</button><button class="btn secondary" onclick="showPage('marketing')">Create promotion</button></div><p class="muted">Local-first workspace. Export backups regularly. Scheduled reminders are checked when this app is opened.</p></div></div>
+<div class="card"><h3>Recent customers</h3><div id="recentList" class="empty">No customers added yet.</div></div>
+<div class="card"><h3>Campaign activity</h3><div id="campaignSummary" class="empty">No campaigns scheduled.</div></div>
 </section>
-
 <section id="marketing" class="page">
- <div class="toolbar"><h2>Marketing Studio</h2><span class="tag">Editable templates</span></div>
- <div class="note">Marketing drafts are prepared from templates on this device. No external AI service or automatic posting is connected. Review every draft before sharing.</div>
- <div class="card">
-  <h3>Create a promotion</h3>
-  <div class="form-grid">
-   <div><label>Business / product</label><input id="mkBusiness" maxlength="100" placeholder="e.g. Siddhi Door Fittings"></div>
-   <div><label>Campaign purpose</label><select id="mkGoal"><option value="offer">Special offer</option><option value="launch">New product launch</option><option value="clearance">Stock clearance</option><option value="festival">Festival greetings + offer</option><option value="followup">Customer follow-up</option></select></div>
-   <div><label>Product / service</label><input id="mkProduct" maxlength="120" placeholder="Product or service name"></div>
-   <div><label>Offer / price</label><input id="mkOffer" maxlength="100" placeholder="e.g. 10% off / ₹999"></div>
-   <div class="full"><label>Extra details (optional)</label><textarea id="mkDetails" maxlength="1000" placeholder="Benefits, location, validity, contact details..."></textarea></div>
-  </div>
-  <button class="btn" onclick="makeCampaign()">Create marketing draft</button><div id="mkOutput" class="output"></div>
-  <div id="mkActions" class="actions hidden"><button class="btn secondary" onclick="copyText('mkOutput')">Copy text</button><button class="btn green" onclick="shareWhatsApp('mkOutput')">Share on WhatsApp</button></div>
- </div>
- <div class="card">
-  <h3>Customer review reply</h3>
-  <label>Review type</label><select id="reviewType"><option value="positive">Positive review</option><option value="negative">Negative review</option></select>
-  <label>Customer's review (optional)</label><textarea id="reviewText" maxlength="1500" placeholder="Paste the review here..."></textarea>
-  <button class="btn" onclick="makeReview()">Prepare reply</button><div id="reviewOutput" class="output"></div>
-  <div id="reviewActions" class="actions hidden"><button class="btn secondary" onclick="copyText('reviewOutput')">Copy reply</button></div>
- </div>
+<div class="toolbar"><h2>Marketing Studio</h2><span class="tag">Editable templates</span></div><div class="note">This version creates editable campaign drafts and lets you share them. It does not automatically post to WhatsApp, social media or send bulk messages.</div>
+<div class="card"><h3>Create a promotion</h3><div class="form-grid">
+<div><label>Business / product</label><input id="mkBusiness" maxlength="100" placeholder="e.g. Siddhi Door Fittings"></div><div><label>Campaign purpose</label><select id="mkGoal"><option value="offer">Special offer</option><option value="launch">New product launch</option><option value="clearance">Stock clearance</option><option value="festival">Festival greetings + offer</option><option value="followup">Customer follow-up</option></select></div>
+<div><label>Product / service</label><input id="mkProduct" maxlength="120" placeholder="Product or service name"></div><div><label>Offer / price</label><input id="mkOffer" maxlength="100" placeholder="e.g. 10% off / ₹999"></div><div class="full"><label>Extra details</label><textarea id="mkDetails" maxlength="1000" placeholder="Benefits, location, validity, contact details..."></textarea></div></div>
+<button class="btn" onclick="makeCampaign()">Create marketing draft</button><div id="mkOutput" class="output"></div><div id="mkActions" class="actions hidden"><button class="btn secondary" onclick="copyText('mkOutput')">Copy text</button><button class="btn green" onclick="shareWhatsApp('mkOutput')">Share on WhatsApp</button><button class="btn secondary" onclick="scheduleCurrentCampaign()">Schedule reminder</button></div></div>
+<div class="card"><h3>Customer review reply</h3><label>Review type</label><select id="reviewType"><option value="positive">Positive review</option><option value="negative">Negative review</option></select><label>Customer's review</label><textarea id="reviewText" maxlength="1500" placeholder="Paste the review here..."></textarea><button class="btn" onclick="makeReview()">Prepare reply</button><div id="reviewOutput" class="output"></div><div id="reviewActions" class="actions hidden"><button class="btn secondary" onclick="copyText('reviewOutput')">Copy reply</button></div></div>
 </section>
-
 <section id="customers" class="page">
- <div class="toolbar"><h2>Customer CRM</h2><span class="tag" id="customerCount">0 customers</span></div>
- <div class="card">
-  <h3 id="leadFormTitle">Add customer / enquiry</h3>
-  <input type="hidden" id="editLeadId">
-  <div class="form-grid">
-   <div><label>Customer name *</label><input id="leadName" maxlength="80" placeholder="Customer name"></div>
-   <div><label>Mobile / WhatsApp number *</label><input id="leadPhone" inputmode="tel" maxlength="20" placeholder="10-digit mobile number"></div>
-   <div><label>Interested in</label><input id="leadInterest" maxlength="100" placeholder="Product or service"></div>
-   <div><label>Status</label><select id="leadStatus"><option>Interested</option><option>Follow-up Needed</option><option>Deal Closed</option><option>Not Interested</option></select></div>
-   <div><label>Follow-up date</label><input type="date" id="leadDate"></div>
-   <div><label>Expected / sale amount (₹)</label><input type="number" min="0" step="0.01" id="leadAmount" placeholder="0"></div>
-   <div class="full"><label>Notes</label><textarea id="leadNotes" maxlength="2000" placeholder="Customer requirement or next step"></textarea></div>
-  </div>
-  <div class="actions"><button class="btn" onclick="saveLead()">Save customer</button><button class="btn secondary hidden" id="cancelEdit" onclick="resetLeadForm()">Cancel edit</button></div>
- </div>
- <div class="card">
-  <div class="toolbar"><h3 style="margin:0">Customers and enquiries</h3><select id="leadFilter" style="max-width:190px;margin:0" onchange="renderLeads()"><option value="all">All statuses</option><option>Interested</option><option>Follow-up Needed</option><option>Deal Closed</option><option>Not Interested</option></select></div>
-  <div class="search-row"><input id="leadSearch" type="search" placeholder="Search name, phone, product or notes..." oninput="renderLeads()"><select id="leadSort" onchange="renderLeads()" aria-label="Sort customers"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="follow">Follow-up date</option><option value="name">Name A–Z</option></select></div>
-  <div id="leadList" class="empty">No customers saved yet.</div>
- </div>
+<div class="toolbar"><h2>Customer CRM</h2><span class="tag" id="customerCount">0 customers</span></div>
+<div class="card"><h3 id="leadFormTitle">Add customer / enquiry</h3><input type="hidden" id="editLeadId"><div class="form-grid">
+<div><label>Customer name *</label><input id="leadName" maxlength="80" placeholder="Customer name"></div><div><label>Mobile / WhatsApp number *</label><input id="leadPhone" inputmode="tel" maxlength="20" placeholder="Mobile number"></div><div><label>Interested in</label><input id="leadInterest" maxlength="100" placeholder="Product or service"></div><div><label>Status</label><select id="leadStatus"><option>Interested</option><option>Follow-up Needed</option><option>Deal Closed</option><option>Not Interested</option></select></div><div><label>Follow-up date</label><input type="date" id="leadDate"></div><div><label>Expected / sale amount (₹)</label><input type="number" min="0" step=".01" id="leadAmount" placeholder="0"></div><div class="full"><label>Notes</label><textarea id="leadNotes" maxlength="2000" placeholder="Customer requirement or next step"></textarea></div></div><div class="actions"><button class="btn" onclick="saveLead()">Save customer</button><button class="btn secondary hidden" id="cancelEdit" onclick="resetLeadForm()">Cancel edit</button></div></div>
+<div class="card"><div class="toolbar"><h3 style="margin:0">Customers and enquiries</h3><select id="leadFilter" style="max-width:190px;margin:0" onchange="renderLeads()"><option value="all">All statuses</option><option>Interested</option><option>Follow-up Needed</option><option>Deal Closed</option><option>Not Interested</option></select></div><div class="search-row"><input id="leadSearch" type="search" placeholder="Search name, phone, product or notes..." oninput="renderLeads()"><select id="leadSort" onchange="renderLeads()"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="follow">Follow-up date</option><option value="name">Name A–Z</option></select></div><div id="leadList" class="empty">No customers saved yet.</div></div>
 </section>
-
 <section id="catalogue" class="page">
- <div class="toolbar"><h2>Products & Services</h2><span class="tag" id="productCount">0 items</span></div>
- <div class="card"><h3 id="productFormTitle">Add product or service</h3><input type="hidden" id="editProductId">
-  <label>Product / service name *</label><input id="productName" maxlength="100" placeholder="e.g. Door handle set">
-  <div class="form-grid"><div><label>Price (₹)</label><input type="number" id="productPrice" min="0" step="0.01" placeholder="0"></div><div><label>Category</label><input id="productCategory" maxlength="60" placeholder="e.g. Hardware"></div></div>
-  <label>Description</label><textarea id="productDesc" maxlength="1500" placeholder="Features, sizes, benefits..."></textarea>
-  <div class="actions"><button class="btn" onclick="saveProduct()">Save item</button><button class="btn secondary hidden" id="cancelProductEdit" onclick="resetProductForm()">Cancel edit</button></div>
- </div>
- <div class="card"><h3>Your catalogue</h3><div id="productList" class="empty">No products or services added yet.</div></div>
+<div class="toolbar"><h2>Products & Services</h2><span class="tag" id="productCount">0 items</span></div><div class="card"><h3 id="productFormTitle">Add product or service</h3><input type="hidden" id="editProductId"><label>Product / service name *</label><input id="productName" maxlength="100" placeholder="e.g. Door handle set"><div class="form-grid"><div><label>Price (₹)</label><input type="number" id="productPrice" min="0" step=".01" placeholder="0"></div><div><label>Category</label><input id="productCategory" maxlength="60" placeholder="e.g. Hardware"></div></div><label>Description</label><textarea id="productDesc" maxlength="1500" placeholder="Features, sizes, benefits..."></textarea><div class="actions"><button class="btn" onclick="saveProduct()">Save item</button><button class="btn secondary hidden" id="cancelProductEdit" onclick="resetProductForm()">Cancel edit</button></div></div><div class="card"><h3>Your catalogue</h3><div id="productList" class="empty">No products or services added yet.</div></div>
 </section>
-
+<section id="automation" class="page">
+<div class="toolbar"><h2>Automation Centre</h2><span class="tag">On-device tools</span></div>
+<div class="note">Important limitation: a browser page cannot reliably run background jobs after it is closed. This centre checks due items when BizGrow is opened. True cloud scheduling, automatic WhatsApp delivery, payment collection and multi-device sync need a hosted backend and approved provider integrations.</div>
+<div class="card"><h3>Follow-up reminder settings</h3><p class="muted">Enable browser notifications for reminders while this app is open or revisited. Your browser may ask permission.</p><div class="actions"><button class="btn" onclick="enableNotifications()">Enable notifications</button><button class="btn secondary" onclick="checkAutomation(true)">Check due reminders now</button></div><p id="notifyStatus" class="small-muted"></p></div>
+<div class="card"><h3>Campaign reminder scheduler</h3><label>Campaign name</label><input id="scheduleName" maxlength="100" placeholder="e.g. Weekend special offer"><div class="form-grid"><div><label>Reminder date</label><input id="scheduleDate" type="date"></div><div><label>Reminder time</label><input id="scheduleTime" type="time" value="10:00"></div></div><label>Campaign message / notes</label><textarea id="scheduleMessage" maxlength="1500" placeholder="Paste campaign text or instructions"></textarea><button class="btn" onclick="addCampaign()">Save campaign reminder</button></div>
+<div class="card"><h3>Scheduled campaigns</h3><div id="scheduledList" class="empty">No campaign reminders yet.</div></div>
+<div class="card"><h3>Customer follow-up queue</h3><div id="automationDue" class="empty">No follow-ups due.</div></div>
+<div class="card"><h3>Business automation readiness</h3><div class="item"><span class="muted">Customer CRM / catalogue</span><strong class="tag green">Available locally</strong></div><div class="item"><span class="muted">Reminder checks</span><strong class="tag green">On app open</strong></div><div class="item"><span class="muted">Cloud sync</span><strong class="tag amber">Backend required</strong></div><div class="item"><span class="muted">Automatic WhatsApp delivery</span><strong class="tag amber">Official API required</strong></div><div class="item"><span class="muted">Online payments / subscriptions</span><strong class="tag amber">Gateway setup required</strong></div><div class="item"><span class="muted">Public hosted catalogue</span><strong class="tag amber">Hosting / database required</strong></div></div>
+</section>
 <section id="reports" class="page">
- <div class="toolbar"><h2>Business Reports</h2><span class="tag">From saved records</span></div>
- <div class="grid">
-  <div class="card metric"><div class="num" id="rInterested">0</div><div class="caption">Interested</div></div>
-  <div class="card metric"><div class="num" id="rFollow">0</div><div class="caption">Follow-up needed</div></div>
-  <div class="card metric"><div class="num" id="rClosed">0</div><div class="caption">Deals closed</div></div>
-  <div class="card metric"><div class="num" id="rValue">₹0</div><div class="caption">Recorded closed value</div></div>
- </div>
- <div class="two">
-  <div class="card"><h3>Sales summary</h3><div class="item"><span class="muted">Total customers</span><strong id="rTotal">0</strong></div><div class="item"><span class="muted">Open enquiries</span><strong id="rOpen">0</strong></div><div class="item"><span class="muted">Conversion rate</span><strong id="rConversion">0%</strong></div></div>
-  <div class="card"><h3>Follow-up summary</h3><div class="item"><span class="muted">Overdue</span><strong id="rOverdue">0</strong></div><div class="item"><span class="muted">Due today</span><strong id="rToday">0</strong></div><div class="item"><span class="muted">Upcoming</span><strong id="rUpcoming">0</strong></div></div>
- </div>
- <div class="card"><h3>How to use this report</h3><p class="muted">Update a customer's status to Deal Closed and enter the sale amount to include it in recorded closed value. Reports use only the records entered here; they are not connected to your bank, GST, inventory or accounting records.</p></div>
+<div class="toolbar"><h2>Business Reports</h2><span class="tag">From saved records</span></div><div class="grid"><div class="card metric"><div class="num" id="rInterested">0</div><div class="caption">Interested</div></div><div class="card metric"><div class="num" id="rFollow">0</div><div class="caption">Follow-up needed</div></div><div class="card metric"><div class="num" id="rClosed">0</div><div class="caption">Deals closed</div></div><div class="card metric"><div class="num" id="rValue">₹0</div><div class="caption">Recorded closed value</div></div></div>
+<div class="two"><div class="card"><h3>Sales summary</h3><div class="item"><span class="muted">Total customers</span><strong id="rTotal">0</strong></div><div class="item"><span class="muted">Open enquiries</span><strong id="rOpen">0</strong></div><div class="item"><span class="muted">Conversion rate</span><strong id="rConversion">0%</strong></div></div><div class="card"><h3>Follow-up summary</h3><div class="item"><span class="muted">Overdue</span><strong id="rOverdue">0</strong></div><div class="item"><span class="muted">Due today</span><strong id="rToday">0</strong></div><div class="item"><span class="muted">Upcoming</span><strong id="rUpcoming">0</strong></div></div></div><div class="card"><h3>Report scope</h3><p class="muted">Reports use records entered in this app only. They are not connected to bank, GST, inventory or accounting records.</p></div>
 </section>
-
 <section id="settings" class="page">
- <div class="toolbar"><h2>Business Settings & Backup</h2></div>
- <div class="card"><h3>Business profile</h3><label>Business name</label><input id="profileName" maxlength="100" placeholder="Your business name"><label>City / area</label><input id="profileCity" maxlength="100" placeholder="City or area"><label>Business contact number</label><input id="profilePhone" maxlength="20" inputmode="tel" placeholder="Phone number"><button class="btn" onclick="saveProfile()">Save business profile</button></div>
- <div class="card"><h3>Backup and restore</h3><p class="muted">Records are stored locally in this browser/app on this device. Export a backup before changing phones, clearing app data or reinstalling the app.</p><div class="actions"><button class="btn" onclick="exportBackup()">Export backup</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" class="hidden" type="file" accept="application/json,.json" onchange="restoreBackup(event)"></div><p class="muted" style="margin-top:12px">Restoring a backup replaces the records currently saved in this app. Export your current records first.</p><div id="storageNotice" class="small-muted"></div></div>
- <div class="card"><h3>About</h3><p><strong>Siddhi BizGrow</strong></p><p class="muted">Business management tools by Siddhi Enterprises.</p><p class="muted">Marketing drafts are editable templates, not live AI-generated content. WhatsApp opens only when you choose to share a message.</p></div>
+<div class="toolbar"><h2>Business Settings & Backup</h2></div><div class="card"><h3>Business profile</h3><label>Business name</label><input id="profileName" maxlength="100" placeholder="Your business name"><label>City / area</label><input id="profileCity" maxlength="100" placeholder="City or area"><label>Business contact number</label><input id="profilePhone" maxlength="20" inputmode="tel" placeholder="Phone number"><label>Public enquiry email (optional)</label><input id="profileEmail" type="email" maxlength="150" placeholder="business@example.com"><button class="btn" onclick="saveProfile()">Save business profile</button></div>
+<div class="card"><h3>Customer self-service enquiry link</h3><p class="muted">Generate a pre-filled email enquiry link using your business email. For a public web form and central lead collection, connect a hosted form/backend.</p><button class="btn secondary" onclick="makeEnquiryLink()">Create enquiry link</button><div id="enquiryOutput" class="output"></div><div id="enquiryActions" class="actions hidden"><button class="btn secondary" onclick="copyText('enquiryOutput')">Copy link</button><button class="btn green" onclick="openEnquiryLink()">Open link</button></div></div>
+<div class="card"><h3>Backup and restore</h3><p class="muted">Records remain in this browser/app on this device. Export a backup before changing phones, clearing app data or reinstalling.</p><div class="actions"><button class="btn" onclick="exportBackup()">Export backup</button><button class="btn secondary" onclick="el('restoreFile').click()">Restore backup</button><input id="restoreFile" class="hidden" type="file" accept="application/json,.json" onchange="restoreBackup(event)"></div><p class="muted">Restoring replaces current records. Export your current records first.</p><div id="storageNotice" class="small-muted"></div></div>
+<div class="card"><h3>Plans and payments — setup required</h3><p class="muted">No payment gateway is connected in this standalone version. Do not accept or record real payments here. To sell subscriptions, Siddhi Enterprises must configure a payment provider account, plan IDs, server-side order creation, payment verification, refund handling and tax invoices.</p><div class="item"><span>Free trial / demo</span><strong class="tag green">Can be offered manually</strong></div><div class="item"><span>Paid subscription collection</span><strong class="tag amber">Not connected</strong></div></div>
+<div class="card"><h3>About</h3><p><strong>Siddhi BizGrow Advanced</strong></p><p class="muted">Business management tools by Siddhi Enterprises. Drafts are templates, not live AI-generated content. WhatsApp opens only when you choose to share.</p></div>
 </section>
 </main>
 <script>
 'use strict';
 const STORE='siddhi_bizgrow_v1';
-const blank={leads:[],products:[],profile:{name:'',city:'',phone:''}};
+const blank={leads:[],products:[],profile:{name:'',city:'',phone:'',email:''},campaigns:[]};
 const LEGACY_KEYS={leads:['dhanda_leads','dhanda_customers','dhanda_ai_leads','siddhi_leads'],profile:['dhanda_profile','dhanda_business_profile','dhanda_settings','siddhi_profile']};
-let migrationMessage='';
-function cloneBlank(){return {leads:[],products:[],profile:{name:'',city:'',phone:''}}}
-function safeParse(value){try{return JSON.parse(value)}catch(e){return null}}
-function firstValue(obj,keys){for(const k of keys){if(obj&&obj[k]!==undefined&&obj[k]!==null&&String(obj[k]).trim()!=='')return obj[k]}return ''}
-function normalizeLead(raw,index){
- if(!raw||typeof raw!=='object')return null;
- const name=firstValue(raw,['name','customerName','customer_name','leadName','fullName','clientName']);
- const phone=firstValue(raw,['phone','mobile','mobileNumber','mobile_number','whatsapp','contact','contactNumber']);
- if(!name&&!phone)return null;
- const rawStatus=String(firstValue(raw,['status','stage','leadStatus'])||'Interested');
- let status='Interested';
- if(/clos|won|converted|sale/i.test(rawStatus))status='Deal Closed';
- else if(/follow|pending|callback/i.test(rawStatus))status='Follow-up Needed';
- else if(/not interested|lost|reject/i.test(rawStatus))status='Not Interested';
- const date=firstValue(raw,['followDate','follow_up_date','followupDate','nextFollowUp','next_followup','reminderDate']);
- const amount=firstValue(raw,['amount','saleAmount','expectedAmount','value','price']);
- return {id:String(firstValue(raw,['id','_id','leadId'])||('migrated_'+index+'_'+Date.now())),name:String(name||'Unnamed customer'),phone:String(phone||''),interest:String(firstValue(raw,['interest','product','requirement','service','interestedIn'])||''),status,followDate:/^\d{4}-\d{2}-\d{2}$/.test(String(date))?String(date):'',amount:Math.max(0,Number(amount)||0),notes:String(firstValue(raw,['notes','remark','remarks','description'])||''),created:String(firstValue(raw,['created','createdAt','date','timestamp'])||new Date().toISOString())};
-}
-function normalizeProduct(raw,index){
- if(!raw||typeof raw!=='object')return null;
- const name=firstValue(raw,['name','productName','title','serviceName']);
- if(!name)return null;
- return {id:String(firstValue(raw,['id','_id'])||('migrated_product_'+index+'_'+Date.now())),name:String(name),price:Math.max(0,Number(firstValue(raw,['price','amount','rate']))||0),category:String(firstValue(raw,['category','type'])||''),description:String(firstValue(raw,['description','details','notes'])||'')};
-}
-function legacyProfile(raw){
- if(!raw||typeof raw!=='object')return {};
- return {name:String(firstValue(raw,['name','businessName','business_name','companyName','shopName'])||''),city:String(firstValue(raw,['city','area','location','businessCity'])||''),phone:String(firstValue(raw,['phone','mobile','contact','contactNumber','businessPhone'])||'')};
-}
-function migrateLegacy(base){
- let migratedLeads=[],migratedProducts=[],profile={...base.profile},found=[];
- try{
-  for(const key of LEGACY_KEYS.leads){const raw=localStorage.getItem(key);if(!raw)continue;const parsed=safeParse(raw);const arr=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.leads)?parsed.leads:parsed&&Array.isArray(parsed.customers)?parsed.customers:[]);if(arr.length){migratedLeads=migratedLeads.concat(arr.map(normalizeLead).filter(Boolean));found.push(key)}}
-  for(const key of ['dhanda_products','dhanda_catalogue','siddhi_products']){const raw=localStorage.getItem(key);if(!raw)continue;const parsed=safeParse(raw);const arr=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.products)?parsed.products:[]);if(arr.length){migratedProducts=migratedProducts.concat(arr.map(normalizeProduct).filter(Boolean));found.push(key)}}
-  for(const key of LEGACY_KEYS.profile){const raw=localStorage.getItem(key);if(!raw)continue;const parsed=safeParse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed)){const p=legacyProfile(parsed);profile={name:profile.name||p.name,city:profile.city||p.city,phone:profile.phone||p.phone};if(p.name||p.city||p.phone)found.push(key)}}
- }catch(e){migrationMessage='Some older browser records could not be read. Export any available backup before clearing app data.'}
- if(found.length){
-  const existingIds=new Set(base.leads.map(x=>String(x.id)));
-  const leads=[...base.leads,...migratedLeads.filter(x=>!existingIds.has(String(x.id)))];
-  const productIds=new Set(base.products.map(x=>String(x.id)));
-  const products=[...base.products,...migratedProducts.filter(x=>!productIds.has(String(x.id)))];
-  migrationMessage='Older records were checked. '+migratedLeads.length+' customer record(s) and '+migratedProducts.length+' catalogue item(s) were found for migration. Original legacy storage keys were left untouched.';
-  return {leads,products,profile};
- }
- return base;
-}
-function loadData(){
- let base=cloneBlank();
- try{
-  const raw=localStorage.getItem(STORE),parsed=safeParse(raw);
-  if(parsed&&typeof parsed==='object'){
-   base={leads:Array.isArray(parsed.leads)?parsed.leads:[],products:Array.isArray(parsed.products)?parsed.products:[],profile:{...blank.profile,...(parsed.profile||{})}};
-  }
-  const migrated=migrateLegacy(base);
-  if(migrated!==base){base=migrated;localStorage.setItem(STORE,JSON.stringify(base))}
-  return base;
- }catch(e){migrationMessage='Browser storage could not be read. Do not clear app data; export or recover your records first.';return base}
-}
+let migrationMessage='',lastEnquiryLink='';
+function el(k){return document.getElementById(k)}function cloneBlank(){return JSON.parse(JSON.stringify(blank))}
+function safeParse(v){try{return JSON.parse(v)}catch(e){return null}}
+function firstValue(o,ks){for(const k of ks)if(o&&o[k]!=null&&String(o[k]).trim()!=='')return o[k];return ''}
+function normalizeLead(r,i){if(!r||typeof r!=='object')return null;const name=firstValue(r,['name','customerName','customer_name','leadName','fullName','clientName']),phone=firstValue(r,['phone','mobile','mobileNumber','mobile_number','whatsapp','contact','contactNumber']);if(!name&&!phone)return null;const s=String(firstValue(r,['status','stage','leadStatus'])||'Interested');let status='Interested';if(/clos|won|converted|sale/i.test(s))status='Deal Closed';else if(/follow|pending|callback/i.test(s))status='Follow-up Needed';else if(/not interested|lost|reject/i.test(s))status='Not Interested';const d=firstValue(r,['followDate','follow_up_date','followupDate','nextFollowUp','next_followup','reminderDate']);return{id:String(firstValue(r,['id','_id','leadId'])||('migrated_'+i+'_'+Date.now())),name:String(name||'Unnamed customer'),phone:String(phone||''),interest:String(firstValue(r,['interest','product','requirement','service','interestedIn'])||''),status,followDate:/^\d{4}-\d{2}-\d{2}$/.test(String(d))?String(d):'',amount:Math.max(0,Number(firstValue(r,['amount','saleAmount','expectedAmount','value','price']))||0),notes:String(firstValue(r,['notes','remark','remarks','description'])||''),created:String(firstValue(r,['created','createdAt','date','timestamp'])||new Date().toISOString())}}
+function normalizeProduct(r,i){if(!r||typeof r!=='object')return null;const n=firstValue(r,['name','productName','title','serviceName']);if(!n)return null;return{id:String(firstValue(r,['id','_id'])||('product_'+i+'_'+Date.now())),name:String(n),price:Math.max(0,Number(firstValue(r,['price','amount','rate']))||0),category:String(firstValue(r,['category','type'])||''),description:String(firstValue(r,['description','details','notes'])||'')}}
+function legacyProfile(r){return{name:String(firstValue(r,['name','businessName','business_name','companyName','shopName'])||''),city:String(firstValue(r,['city','area','location','businessCity'])||''),phone:String(firstValue(r,['phone','mobile','contact','contactNumber','businessPhone'])||''),email:String(firstValue(r,['email','businessEmail'])||'')}}
+function migrate(base){let leads=[],products=[],profile={...base.profile},found=[];try{for(const k of LEGACY_KEYS.leads){const p=safeParse(localStorage.getItem(k));const a=Array.isArray(p)?p:(p?.leads||p?.customers||[]);if(a.length){leads.push(...a.map(normalizeLead).filter(Boolean));found.push(k)}}for(const k of ['dhanda_products','dhanda_catalogue','siddhi_products']){const p=safeParse(localStorage.getItem(k)),a=Array.isArray(p)?p:(p?.products||[]);if(a.length){products.push(...a.map(normalizeProduct).filter(Boolean));found.push(k)}}for(const k of LEGACY_KEYS.profile){const p=safeParse(localStorage.getItem(k));if(p&&typeof p==='object'){const x=legacyProfile(p);profile={name:profile.name||x.name,city:profile.city||x.city,phone:profile.phone||x.phone,email:profile.email||x.email};if(x.name||x.city||x.phone)found.push(k)}}}catch(e){migrationMessage='Some older browser records could not be read. Export any available backup before clearing app data.'}if(found.length){migrationMessage='Legacy records checked. '+leads.length+' customer record(s) and '+products.length+' catalogue item(s) found. Original legacy keys were left untouched.';return{...base,leads:[...base.leads,...leads.filter(x=>!base.leads.some(y=>String(y.id)===String(x.id)))],products:[...base.products,...products.filter(x=>!base.products.some(y=>String(y.id)===String(x.id)))],profile}}return base}
+function loadData(){let b=cloneBlank();try{const p=safeParse(localStorage.getItem(STORE));if(p&&typeof p==='object')b={...b,...p,leads:Array.isArray(p.leads)?p.leads:[],products:Array.isArray(p.products)?p.products:[],campaigns:Array.isArray(p.campaigns)?p.campaigns:[],profile:{...blank.profile,...(p.profile||{})}};const m=migrate(b);if(m!==b){b=m;localStorage.setItem(STORE,JSON.stringify(b))}return b}catch(e){migrationMessage='Browser storage could not be read. Do not clear app data; export or recover records first.';return b}}
 let data=loadData();
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch(e){alert('Could not save data. Your device storage may be full. Export a backup if possible.');return false}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(data));return true}catch(e){alert('Could not save data. Device storage may be full. Export a backup if possible.');return false}}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function el(key){return document.getElementById(key)}
 function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(v){return '₹'+(Number(v)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
-function localDateString(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));try{window.scrollTo(0,0)}catch(e){}refresh()}
+function money(v){return'₹'+(Number(v)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===n));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===n));window.scrollTo(0,0);refresh()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function dueLeads(){const today=localDateString();return data.leads.filter(l=>l.followDate&&l.followDate<=today&&l.status!=='Deal Closed'&&l.status!=='Not Interested')}
-function renderDashboard(){
- const closed=data.leads.filter(l=>l.status==='Deal Closed');
- el('mLeads').textContent=data.leads.length;el('mDue').textContent=dueLeads().length;el('mClosed').textContent=closed.length;el('mProducts').textContent=data.products.length;
- el('welcomeTitle').textContent=data.profile.name?`Welcome to ${data.profile.name}`:'Grow your business, one customer at a time.';
- el('welcomeSub').textContent=data.profile.city?`Business workspace • ${data.profile.city}`:'Manage enquiries, follow-ups, products and promotions from one place.';
- const due=dueLeads();el('dueList').innerHTML=due.length?due.slice(0,5).map(l=>`<div class="item"><div><strong>${safe(l.name)}</strong><p>${safe(l.phone)} · ${safe(l.interest||'No product specified')}</p></div><span class="tag ${l.followDate<localDateString()?'red':'amber'}">${l.followDate<localDateString()?'Overdue':'Today'}</span></div>`).join(''):'<div class="empty">No follow-ups due.</div>';
- const recent=data.leads.slice().sort((a,b)=>String(b.created||'').localeCompare(String(a.created||''))).slice(0,5);
- el('recentList').innerHTML=recent.length?recent.map(l=>`<div class="item"><div><strong>${safe(l.name)}</strong><p>${safe(l.phone)} · ${safe(l.interest||'')}</p></div><span class="tag ${statusTag(l.status)}">${safe(l.status)}</span></div>`).join(''):'<div class="empty">No customers added yet.</div>';
-}
+function dueLeads(){return data.leads.filter(l=>l.followDate&&l.followDate<=today()&&!['Deal Closed','Not Interested'].includes(l.status))}
 function statusTag(s){return s==='Deal Closed'?'green':s==='Follow-up Needed'?'amber':s==='Not Interested'?'red':''}
-function renderLeads(){
- const filter=el('leadFilter').value,query=(el('leadSearch').value||'').trim().toLowerCase(),sort=el('leadSort').value;
- let rows=data.leads.filter(l=>(filter==='all'||l.status===filter)&&(!query||[l.name,l.phone,l.interest,l.notes,l.status].some(v=>String(v||'').toLowerCase().includes(query))));
- rows.sort((a,b)=>sort==='name'?String(a.name).localeCompare(String(b.name)):sort==='oldest'?String(a.created||'').localeCompare(String(b.created||'')):sort==='follow'?String(a.followDate||'9999').localeCompare(String(b.followDate||'9999')):String(b.created||'').localeCompare(String(a.created||'')));
- el('customerCount').textContent=data.leads.length+' customers';
- el('leadList').innerHTML=rows.length?rows.map(l=>`<div class="item"><div style="min-width:0;flex:1"><strong>${safe(l.name)}</strong> <span class="tag ${statusTag(l.status)}">${safe(l.status)}</span><p>${safe(l.phone)} · ${safe(l.interest||'No interest specified')}</p><p>${l.followDate?'Follow-up: '+safe(l.followDate)+' · ':''}${Number(l.amount)>0?'Amount: '+money(l.amount):''}</p>${l.notes?`<p>${safe(l.notes)}</p>`:''}<div class="actions"><button class="btn small secondary" onclick="editLead('${safe(l.id)}')">Edit</button><button class="btn small green" onclick="shareLead('${safe(l.id)}')">WhatsApp</button><button class="btn small danger" onclick="deleteLead('${safe(l.id)}')">Delete</button></div></div></div>`).join(''):'<div class="empty">No matching customers.</div>';
-}
-function saveLead(){
- const name=el('leadName').value.trim(),phone=el('leadPhone').value.trim(),digits=phone.replace(/\D/g,'');
- if(!name||!phone){alert('Please enter customer name and mobile number.');return}
- if(digits.length<7||digits.length>15){alert('Please check the mobile number.');return}
- const edit=el('editLeadId').value,old=data.leads.find(x=>String(x.id)===edit);
- const obj={id:edit||id(),name,phone,interest:el('leadInterest').value.trim(),status:el('leadStatus').value,followDate:el('leadDate').value,amount:Math.max(0,Number(el('leadAmount').value)||0),notes:el('leadNotes').value.trim(),created:old?.created||new Date().toISOString()};
- if(edit)data.leads=data.leads.map(x=>String(x.id)===edit?obj:x);else data.leads.unshift(obj);
- if(persist()){resetLeadForm();refresh()}
-}
-function editLead(key){const l=data.leads.find(x=>String(x.id)===String(key));if(!l)return;el('editLeadId').value=l.id;el('leadName').value=l.name||'';el('leadPhone').value=l.phone||'';el('leadInterest').value=l.interest||'';el('leadStatus').value=l.status||'Interested';el('leadDate').value=l.followDate||'';el('leadAmount').value=l.amount||'';el('leadNotes').value=l.notes||'';el('leadFormTitle').textContent='Edit customer';el('cancelEdit').classList.remove('hidden');showPage('customers');}
+function renderDashboard(){const closed=data.leads.filter(l=>l.status==='Deal Closed');el('mLeads').textContent=data.leads.length;el('mDue').textContent=dueLeads().length;el('mClosed').textContent=closed.length;el('mProducts').textContent=data.products.length;el('welcomeTitle').textContent=data.profile.name?'Welcome to '+data.profile.name:'Grow your business, one customer at a time.';el('welcomeSub').textContent=data.profile.city?'Business workspace • '+data.profile.city:'Manage enquiries, follow-ups, products and promotions from one place.';const due=dueLeads();el('dueList').innerHTML=due.length?due.slice(0,5).map(l=>`<div class="item"><div><strong>${safe(l.name)}</strong><p>${safe(l.phone)} · ${safe(l.interest)}</p></div><span class="tag ${l.followDate<today()?'red':'amber'}">${l.followDate<today()?'Overdue':'Today'}</span></div>`).join(''):'<div class="empty">No follow-ups due.</div>';const recent=[...data.leads].sort((a,b)=>String(b.created).localeCompare(String(a.created))).slice(0,5);el('recentList').innerHTML=recent.length?recent.map(l=>`<div class="item"><div><strong>${safe(l.name)}</strong><p>${safe(l.phone)} · ${safe(l.interest)}</p></div><span class="tag ${statusTag(l.status)}">${safe(l.status)}</span></div>`).join(''):'<div class="empty">No customers added yet.</div>';const cs=data.campaigns.filter(c=>!c.done).slice(0,4);el('campaignSummary').innerHTML=cs.length?cs.map(c=>`<div class="item"><div><strong>${safe(c.name)}</strong><p>${safe(c.date)} ${safe(c.time)}</p></div><span class="tag amber">Scheduled</span></div>`).join(''):'<div class="empty">No campaigns scheduled.</div>'}
+function renderLeads(){const f=el('leadFilter').value,q=el('leadSearch').value.trim().toLowerCase(),s=el('leadSort').value;let a=data.leads.filter(l=>(f==='all'||l.status===f)&&(!q||[l.name,l.phone,l.interest,l.notes,l.status].some(v=>String(v||'').toLowerCase().includes(q))));a.sort((x,y)=>s==='name'?x.name.localeCompare(y.name):s==='oldest'?String(x.created).localeCompare(String(y.created)):s==='follow'?String(x.followDate||'9999').localeCompare(String(y.followDate||'9999')):String(y.created).localeCompare(String(x.created)));el('customerCount').textContent=data.leads.length+' customers';el('leadList').innerHTML=a.length?a.map(l=>`<div class="item"><div style="min-width:0;flex:1"><strong>${safe(l.name)}</strong> <span class="tag ${statusTag(l.status)}">${safe(l.status)}</span><p>${safe(l.phone)} · ${safe(l.interest||'No interest specified')}</p><p>${l.followDate?'Follow-up: '+safe(l.followDate)+' · ':''}${l.amount? 'Amount: '+money(l.amount):''}</p>${l.notes?`<p>${safe(l.notes)}</p>`:''}<div class="actions"><button class="btn small secondary" onclick="editLead('${safe(l.id)}')">Edit</button><button class="btn small green" onclick="shareLead('${safe(l.id)}')">WhatsApp</button><button class="btn small danger" onclick="deleteLead('${safe(l.id)}')">Delete</button></div></div></div>`).join(''):'<div class="empty">No matching customers.</div>'}
+function saveLead(){const name=el('leadName').value.trim(),phone=el('leadPhone').value.trim(),digits=phone.replace(/\D/g,'');if(!name||!phone){alert('Enter customer name and mobile number.');return}if(digits.length<7||digits.length>15){alert('Check the mobile number.');return}const key=el('editLeadId').value,old=data.leads.find(x=>String(x.id)===key),obj={id:key||id(),name,phone,interest:el('leadInterest').value.trim(),status:el('leadStatus').value,followDate:el('leadDate').value,amount:Math.max(0,Number(el('leadAmount').value)||0),notes:el('leadNotes').value.trim(),created:old?.created||new Date().toISOString()};if(key)data.leads=data.leads.map(x=>String(x.id)===key?obj:x);else data.leads.unshift(obj);if(persist()){resetLeadForm();refresh()}}
+function editLead(k){const l=data.leads.find(x=>String(x.id)===String(k));if(!l)return;el('editLeadId').value=l.id;el('leadName').value=l.name;el('leadPhone').value=l.phone;el('leadInterest').value=l.interest;el('leadStatus').value=l.status;el('leadDate').value=l.followDate;el('leadAmount').value=l.amount||'';el('leadNotes').value=l.notes;el('leadFormTitle').textContent='Edit customer';el('cancelEdit').classList.remove('hidden');showPage('customers')}
 function resetLeadForm(){['editLeadId','leadName','leadPhone','leadInterest','leadDate','leadAmount','leadNotes'].forEach(k=>el(k).value='');el('leadStatus').value='Interested';el('leadFormTitle').textContent='Add customer / enquiry';el('cancelEdit').classList.add('hidden')}
-function deleteLead(key){if(!confirm('Delete this customer record? This cannot be undone unless you have a backup.'))return;data.leads=data.leads.filter(x=>String(x.id)!==String(key));if(persist())refresh()}
-function normalizeWhatsAppNumber(phone){
- let digits=String(phone||'').replace(/\D/g,'');
- if(digits.startsWith('00'))digits=digits.slice(2);
- if(digits.length===10)digits='91'+digits;
- else if(digits.length===11&&digits.startsWith('0'))digits='91'+digits.slice(1);
- return digits;
-}
-function shareLead(key){const l=data.leads.find(x=>String(x.id)===String(key));if(!l)return;const msg=`Namaste ${l.name}, regarding your enquiry for ${l.interest||'our products/services'}. Please let us know if we can help. - ${data.profile.name||'Our Business'}`;openWhatsApp(l.phone,msg)}
-function renderProducts(){el('productCount').textContent=data.products.length+' items';el('productList').innerHTML=data.products.length?data.products.map(p=>`<div class="item"><div style="flex:1;min-width:0"><strong>${safe(p.name)}</strong> <span class="tag">${safe(p.category||'General')}</span><p>${safe(p.description||'')}</p><p><strong>${money(p.price)}</strong></p><div class="actions"><button class="btn small secondary" onclick="editProduct('${safe(p.id)}')">Edit</button><button class="btn small danger" onclick="deleteProduct('${safe(p.id)}')">Delete</button></div></div></div>`).join(''):'<div class="empty">No products or services added yet.</div>'}
-function saveProduct(){const name=el('productName').value.trim();if(!name){alert('Please enter a product or service name.');return}const key=el('editProductId').value,obj={id:key||id(),name,price:Math.max(0,Number(el('productPrice').value)||0),category:el('productCategory').value.trim(),description:el('productDesc').value.trim()};if(key)data.products=data.products.map(x=>String(x.id)===key?obj:x);else data.products.unshift(obj);if(persist()){resetProductForm();refresh()}}
-function editProduct(key){const p=data.products.find(x=>String(x.id)===String(key));if(!p)return;el('editProductId').value=p.id;el('productName').value=p.name||'';el('productPrice').value=p.price||'';el('productCategory').value=p.category||'';el('productDesc').value=p.description||'';el('productFormTitle').textContent='Edit product / service';el('cancelProductEdit').classList.remove('hidden');}
+function deleteLead(k){if(confirm('Delete this customer record?')){data.leads=data.leads.filter(x=>String(x.id)!==String(k));if(persist())refresh()}}
+function waNumber(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10)d='91'+d;else if(d.length===11&&d.startsWith('0'))d='91'+d.slice(1);return d}
+function openWhatsApp(p,msg){const n=waNumber(p);if(n.length<10||n.length>15){alert('Add a valid phone number including country code if needed.');return}const u='https://wa.me/'+n+'?text='+encodeURIComponent(msg);const w=window.open(u,'_blank');if(!w)location.href=u}
+function shareLead(k){const l=data.leads.find(x=>String(x.id)===String(k));if(l)openWhatsApp(l.phone,`Namaste ${l.name}, regarding your enquiry for ${l.interest||'our products/services'}. Please let us know if we can help. - ${data.profile.name||'Our Business'}`)}
+function renderProducts(){el('productCount').textContent=data.products.length+' items';el('productList').innerHTML=data.products.length?data.products.map(p=>`<div class="item"><div style="flex:1;min-width:0"><strong>${safe(p.name)}</strong> <span class="tag">${safe(p.category||'General')}</span><p>${safe(p.description)}</p><p><strong>${money(p.price)}</strong></p><div class="actions"><button class="btn small secondary" onclick="editProduct('${safe(p.id)}')">Edit</button><button class="btn small danger" onclick="deleteProduct('${safe(p.id)}')">Delete</button></div></div></div>`).join(''):'<div class="empty">No products or services added yet.</div>'}
+function saveProduct(){const name=el('productName').value.trim();if(!name)return alert('Enter product or service name.');const k=el('editProductId').value,o={id:k||id(),name,price:Math.max(0,Number(el('productPrice').value)||0),category:el('productCategory').value.trim(),description:el('productDesc').value.trim()};if(k)data.products=data.products.map(x=>String(x.id)===k?o:x);else data.products.unshift(o);if(persist()){resetProductForm();refresh()}}
+function editProduct(k){const p=data.products.find(x=>String(x.id)===String(k));if(!p)return;el('editProductId').value=p.id;el('productName').value=p.name;el('productPrice').value=p.price||'';el('productCategory').value=p.category;el('productDesc').value=p.description;el('productFormTitle').textContent='Edit product / service';el('cancelProductEdit').classList.remove('hidden')}
 function resetProductForm(){['editProductId','productName','productPrice','productCategory','productDesc'].forEach(k=>el(k).value='');el('productFormTitle').textContent='Add product or service';el('cancelProductEdit').classList.add('hidden')}
-function deleteProduct(key){if(!confirm('Delete this catalogue item?'))return;data.products=data.products.filter(x=>String(x.id)!==String(key));if(persist())refresh()}
-function makeCampaign(){
- const biz=el('mkBusiness').value.trim()||data.profile.name||'Our Business',product=el('mkProduct').value.trim()||'our products and services',offer=el('mkOffer').value.trim(),details=el('mkDetails').value.trim(),goal=el('mkGoal').value;let heading,body;
- if(goal==='launch'){heading=`NEW ARRIVAL at ${biz}!`;body=`Discover ${product}. Be among the first to explore our latest addition.`}
- else if(goal==='clearance'){heading=`STOCK CLEARANCE at ${biz}!`;body=`Selected ${product} are available at special prices. Contact us to check availability.`}
- else if(goal==='festival'){heading=`Festival wishes from ${biz}!`;body=`Celebrate with us and explore our special offer on ${product}.`}
- else if(goal==='followup'){heading=`A quick follow-up from ${biz}`;body=`Thank you for your interest in ${product}. We would be happy to answer your questions.`}
- else{heading=`A special offer from ${biz}!`;body=`Explore ${product} and make the most of this offer.`}
- const text=`${heading}\n\n${body}${offer?'\n\nOffer: '+offer:''}${details?'\n\n'+details:''}\n\nMessage us to know more.${data.profile.phone?'\nContact: '+data.profile.phone:''}${data.profile.city?'\nLocation: '+data.profile.city:''}\n\n${biz}`;
- el('mkOutput').textContent=text;el('mkOutput').style.display='block';el('mkActions').classList.remove('hidden');
-}
-function makeReview(){const positive=el('reviewType').value==='positive',review=el('reviewText').value.trim();const text=positive?`Thank you for taking the time to share your feedback! We are glad you had a good experience. Your support means a lot to us, and we look forward to serving you again.${review?'\n\nRegarding your comment: '+review:''}`:`We are sorry to hear that your experience did not meet expectations. Thank you for bringing this to our attention. Please contact us directly so we can understand what happened and work towards a resolution.${review?'\n\nRegarding your comment: '+review:''}`;el('reviewOutput').textContent=text;el('reviewOutput').style.display='block';el('reviewActions').classList.remove('hidden')}
-function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();alert(ok?'Copied.':'Copy is unavailable here. Please select and copy the text manually.')}
-function copyText(key){const t=el(key).textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Copied.')).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
-function openWhatsApp(phone,message){
- const digits=normalizeWhatsAppNumber(phone);
- if(digits.length<10||digits.length>15){alert('Please add a valid customer or business phone number, including the country code if needed.');return}
- const url='https://wa.me/'+digits+'?text='+encodeURIComponent(message);
- const opened=window.open(url,'_blank');
- if(!opened){window.location.href=url}
-}
-function shareWhatsApp(key){if(!data.profile.phone){alert('Add your business contact number in Settings before sharing this promotion.');return}openWhatsApp(data.profile.phone,el(key).textContent)}
-function saveProfile(){data.profile={name:el('profileName').value.trim(),city:el('profileCity').value.trim(),phone:el('profilePhone').value.trim()};if(persist()){refresh();alert('Business profile saved.')}}
-function renderReports(){
- const count=s=>data.leads.filter(l=>l.status===s).length,today=localDateString(),closed=count('Deal Closed'),total=data.leads.length;
- const overdue=data.leads.filter(l=>l.followDate&&l.followDate<today&&l.status!=='Deal Closed'&&l.status!=='Not Interested').length;
- const dueToday=data.leads.filter(l=>l.followDate===today&&l.status!=='Deal Closed'&&l.status!=='Not Interested').length;
- const upcoming=data.leads.filter(l=>l.followDate&&l.followDate>today&&l.status!=='Deal Closed'&&l.status!=='Not Interested').length;
- el('rInterested').textContent=count('Interested');el('rFollow').textContent=count('Follow-up Needed');el('rClosed').textContent=closed;
- el('rValue').textContent=money(data.leads.filter(l=>l.status==='Deal Closed').reduce((a,l)=>a+(Number(l.amount)||0),0));
- el('rTotal').textContent=total;el('rOpen').textContent=total-closed-count('Not Interested');el('rConversion').textContent=total?Math.round(closed/total*100)+'%':'0%';
- el('rOverdue').textContent=overdue;el('rToday').textContent=dueToday;el('rUpcoming').textContent=upcoming;
-}
-function refresh(){renderDashboard();renderLeads();renderProducts();renderReports()}
-function exportBackup(){
- const payload={format:'SiddhiBizGrowBackup',version:2,exportedAt:new Date().toISOString(),data};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Siddhi-BizGrow-Backup-'+localDateString()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function restoreBackup(event){
- const file=event.target.files&&event.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const parsed=JSON.parse(reader.result),d=parsed&&parsed.data;
-   if(!d||!Array.isArray(d.leads)||!Array.isArray(d.products)||!d.profile||typeof d.profile!=='object'||Array.isArray(d.profile))throw new Error('Invalid backup');
-   if(!confirm('Restore this backup? Current saved records will be replaced. Export your current records first.'))return;
-   data={leads:d.leads.map(normalizeLead).filter(Boolean),products:d.products.map(normalizeProduct).filter(Boolean),profile:{...blank.profile,...legacyProfile(d.profile)}};
-   if(persist()){refresh();el('profileName').value=data.profile.name;el('profileCity').value=data.profile.city;el('profilePhone').value=data.profile.phone;alert('Backup restored successfully.')}
-  }catch(e){alert('This backup file is not valid for Siddhi BizGrow. Your existing records have not been changed.')}
-  finally{event.target.value=''}
- };
- reader.onerror=()=>{alert('Could not read the selected backup file.');event.target.value=''};
- reader.readAsText(file);
-}
-function init(){
- el('profileName').value=data.profile.name||'';el('profileCity').value=data.profile.city||'';el('profilePhone').value=data.profile.phone||'';
- refresh();
- if(migrationMessage)el('storageNotice').textContent=migrationMessage;
-}
+function deleteProduct(k){if(confirm('Delete this catalogue item?')){data.products=data.products.filter(x=>String(x.id)!==String(k));if(persist())refresh()}}
+function makeCampaign(){const biz=el('mkBusiness').value.trim()||data.profile.name||'Our Business',p=el('mkProduct').value.trim()||'our products and services',offer=el('mkOffer').value.trim(),d=el('mkDetails').value.trim(),g=el('mkGoal').value;let h,b;if(g==='launch'){h=`NEW ARRIVAL at ${biz}!`;b=`Discover ${p}. Be among the first to explore our latest addition.`}else if(g==='clearance'){h=`STOCK CLEARANCE at ${biz}!`;b=`Selected ${p} are available at special prices. Contact us to check availability.`}else if(g==='festival'){h=`Festival wishes from ${biz}!`;b=`Celebrate with us and explore our special offer on ${p}.`}else if(g==='followup'){h=`A quick follow-up from ${biz}`;b=`Thank you for your interest in ${p}. We would be happy to answer your questions.`}else{h=`A special offer from ${biz}!`;b=`Explore ${p} and make the most of this offer.`}el('mkOutput').textContent=`${h}\n\n${b}${offer?'\n\nOffer: '+offer:''}${d?'\n\n'+d:''}\n\nMessage us to know more.${data.profile.phone?'\nContact: '+data.profile.phone:''}${data.profile.city?'\nLocation: '+data.profile.city:''}\n\n${biz}`;el('mkOutput').style.display='block';el('mkActions').classList.remove('hidden')}
+function makeReview(){const pos=el('reviewType').value==='positive',r=el('reviewText').value.trim();el('reviewOutput').textContent=pos?`Thank you for taking the time to share your feedback! We are glad you had a good experience. Your support means a lot to us, and we look forward to serving you again.${r?'\n\nRegarding your comment: '+r:''}`:`We are sorry to hear that your experience did not meet expectations. Thank you for bringing this to our attention. Please contact us directly so we can understand what happened and work towards a resolution.${r?'\n\nRegarding your comment: '+r:''}`;el('reviewOutput').style.display='block';el('reviewActions').classList.remove('hidden')}
+function copyText(k){const t=el(k).textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>alert('Copied.')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();alert(ok?'Copied.':'Select and copy the text manually.')}
+function shareWhatsApp(k){if(!data.profile.phone)return alert('Add business contact number in Settings first.');openWhatsApp(data.profile.phone,el(k).textContent)}
+function scheduleCurrentCampaign(){el('scheduleName').value=el('mkBusiness').value.trim()||'Marketing campaign';el('scheduleMessage').value=el('mkOutput').textContent;showPage('automation')}
+function addCampaign(){const name=el('scheduleName').value.trim(),date=el('scheduleDate').value,time=el('scheduleTime').value||'10:00';if(!name||!date)return alert('Enter campaign name and reminder date.');data.campaigns.unshift({id:id(),name,date,time,message:el('scheduleMessage').value.trim(),done:false,created:new Date().toISOString()});if(persist()){['scheduleName','scheduleMessage'].forEach(k=>el(k).value='');renderAutomation();refresh();alert('Campaign reminder saved on this device.')}}
+function deleteCampaign(k){if(confirm('Delete this campaign reminder?')){data.campaigns=data.campaigns.filter(c=>c.id!==k);if(persist())renderAutomation()}}
+function completeCampaign(k){const c=data.campaigns.find(x=>x.id===k);if(c)c.done=true;if(persist())renderAutomation()}
+function renderAutomation(){const a=data.campaigns.filter(c=>!c.done).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));el('scheduledList').innerHTML=a.length?a.map(c=>`<div class="item"><div style="flex:1"><strong>${safe(c.name)}</strong><p>${safe(c.date)} at ${safe(c.time)}</p>${c.message?`<p>${safe(c.message.slice(0,180))}</p>`:''}</div><div class="actions"><button class="btn small green" onclick="completeCampaign('${c.id}')">Done</button><button class="btn small danger" onclick="deleteCampaign('${c.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No campaign reminders yet.</div>';const d=dueLeads();el('automationDue').innerHTML=d.length?d.map(l=>`<div class="item"><div><strong>${safe(l.name)}</strong><p>${safe(l.phone)} · ${safe(l.interest)}</p><p>${l.followDate<today()?'Overdue':'Due today'}: ${safe(l.followDate)}</p></div><button class="btn small green" onclick="shareLead('${safe(l.id)}')">WhatsApp</button></div>`).join(''):'<div class="empty">No follow-ups due.</div>'}
+function enableNotifications(){if(!('Notification'in window)){el('notifyStatus').textContent='Notifications are not supported by this browser.';return}Notification.requestPermission().then(p=>{el('notifyStatus').textContent='Notification permission: '+p;if(p==='granted')checkAutomation(true)})}
+function checkAutomation(force){const due=dueLeads(),now=new Date(),campaigns=data.campaigns.filter(c=>!c.done&&new Date(c.date+'T'+c.time)<=now);let messages=[];if(due.length)messages.push(due.length+' customer follow-up(s) are due.');if(campaigns.length)messages.push(campaigns.length+' campaign reminder(s) are due.');el('notifyStatus').textContent=messages.join(' ')||'No reminders due right now.';if('Notification'in window&&Notification.permission==='granted'&&(force||messages.length)){if(due.length)new Notification('Siddhi BizGrow: Follow-ups due',{body:due.length+' customer follow-up(s) need attention.'});if(campaigns.length)new Notification('Siddhi BizGrow: Campaign reminder',{body:campaigns.map(c=>c.name).join(', ')});}if(campaigns.length)campaigns.forEach(c=>{c.notified=true});persist();renderAutomation()}
+function saveProfile(){data.profile={name:el('profileName').value.trim(),city:el('profileCity').value.trim(),phone:el('profilePhone').value.trim(),email:el('profileEmail').value.trim()};if(persist()){refresh();alert('Business profile saved.')}}
+function makeEnquiryLink(){const email=data.profile.email||el('profileEmail').value.trim();if(!email)return alert('Save your business email in Business Profile first.');const subject=encodeURIComponent('Business enquiry - '+(data.profile.name||'Siddhi BizGrow'));const body=encodeURIComponent('Hello,\n\nI would like to enquire about your products/services.\n\nName:\nPhone:\nRequirement:\n\nThank you.');lastEnquiryLink='mailto:'+email+'?subject='+subject+'&body='+body;el('enquiryOutput').textContent=lastEnquiryLink;el('enquiryOutput').style.display='block';el('enquiryActions').classList.remove('hidden')}
+function openEnquiryLink(){if(lastEnquiryLink)location.href=lastEnquiryLink}
+function renderReports(){const count=s=>data.leads.filter(l=>l.status===s).length,t=today(),closed=count('Deal Closed'),total=data.leads.length,active=data.leads.filter(l=>l.followDate&&!['Deal Closed','Not Interested'].includes(l.status));el('rInterested').textContent=count('Interested');el('rFollow').textContent=count('Follow-up Needed');el('rClosed').textContent=closed;el('rValue').textContent=money(data.leads.filter(l=>l.status==='Deal Closed').reduce((a,l)=>a+(Number(l.amount)||0),0));el('rTotal').textContent=total;el('rOpen').textContent=total-closed-count('Not Interested');el('rConversion').textContent=total?Math.round(closed/total*100)+'%':'0%';el('rOverdue').textContent=active.filter(l=>l.followDate<t).length;el('rToday').textContent=active.filter(l=>l.followDate===t).length;el('rUpcoming').textContent=active.filter(l=>l.followDate>t).length}
+function refresh(){renderDashboard();renderLeads();renderProducts();renderReports();renderAutomation()}
+function exportBackup(){const payload={format:'SiddhiBizGrowBackup',version:3,exportedAt:new Date().toISOString(),data};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Siddhi-BizGrow-Backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function restoreBackup(ev){const f=ev.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result),d=p?.data;if(!d||!Array.isArray(d.leads)||!Array.isArray(d.products)||!d.profile||typeof d.profile!=='object')throw Error();if(!confirm('Restore this backup? Current saved records will be replaced. Export current records first.'))return;data={leads:d.leads.map(normalizeLead).filter(Boolean),products:d.products.map(normalizeProduct).filter(Boolean),campaigns:Array.isArray(d.campaigns)?d.campaigns:[],profile:{...blank.profile,...legacyProfile(d.profile)}};if(persist()){refresh();fillProfile();alert('Backup restored successfully.')}}catch(e){alert('Invalid Siddhi BizGrow backup. Existing records were not changed.')}finally{ev.target.value=''}};r.onerror=()=>{alert('Could not read backup.');ev.target.value=''};r.readAsText(f)}
+function fillProfile(){el('profileName').value=data.profile.name||'';el('profileCity').value=data.profile.city||'';el('profilePhone').value=data.profile.phone||'';el('profileEmail').value=data.profile.email||''}
+function init(){fillProfile();if(migrationMessage)el('storageNotice').textContent=migrationMessage;refresh();checkAutomation(false)}
 init();
 </script>
 </body>
